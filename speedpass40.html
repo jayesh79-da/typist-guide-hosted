@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Speed Passage</title>
+  <link rel="icon" href="ty.png" type="image/png" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #5d5d61, #000000);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.35);
+      width: 900px;
+      max-width: 95vw;
+      text-align: center;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #fafafa;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    #timer {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #ff6b6b;
+      margin-bottom: 25px;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    select {
+      margin-bottom: 25px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      width: 320px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      background: rgba(255, 255, 255, 0.85);
+      color: #333;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    select:hover,
+    select:focus {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    #passage-title {
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #fafafa;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .passage-input-wrapper {
+      display: flex;
+      gap: 25px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .original-passage {
+      flex: 1 1 400px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.6;
+      letter-spacing: 0.5px;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      border-radius: 15px;
+      height: 300px;
+      overflow-y: auto;
+      color: #222;
+      user-select: none;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .input-container {
+      flex: 1 1 400px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    textarea {
+      width: 100%;
+      height: 300px;
+      padding: 18px;
+      font-size: 1.05rem;
+      border-radius: 15px;
+      border: 2px solid #764ba2;
+      outline: none;
+      color: #333;
+      resize: none;
+      font-family: 'Poppins', Arial, sans-serif;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(118, 75, 162, 0.3);
+    }
+
+    textarea::placeholder {
+      color: #aaa;
+      font-style: italic;
+    }
+
+    textarea:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 15px rgba(102, 126, 234, 0.7);
+    }
+
+    button#submit-btn {
+      margin-top: 20px;
+      padding: 14px 55px;
+      font-size: 1.15rem;
+      border-radius: 50px;
+      border: none;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 15px rgba(118, 75, 162, 0.6);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      transition: all 0.4s ease;
+      align-self: center;
+    }
+
+    button#submit-btn:hover:enabled {
+      background: linear-gradient(135deg, #764ba2, #667eea);
+      box-shadow: 0 12px 25px rgba(118, 75, 162, 0.85);
+      transform: translateY(-3px);
+    }
+
+    button#submit-btn:disabled {
+      background-color: #b0a7c1;
+      cursor: not-allowed;
+      box-shadow: none;
+      color: #eee;
+    }
+
+    /*  #results {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2ecc71;
+            min-height: 60px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        } */
+    .modal {
+
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: #fff;
+      color: #222;
+      padding: 30px 40px;
+      border-radius: 15px;
+      text-align: center;
+      width: 400px;
+      max-width: 90%;
+    }
+
+    .modal-content h2 {
+      margin-bottom: 20px;
+    }
+
+    .modal-content button {
+      margin-top: 15px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+
+    /* Highlight styling */
+    .current-word {
+      background: #f9e79f;
+      color: #222;
+      border-radius: 5px;
+      padding: 2px 4px;
+    }
+
+    .past-word {
+      color: #888;
+    }
+
+    .wrong-word {
+      color: #e74c3c;
+      font-weight: bold;
+    }
+
+    /* Back button */
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background: #fff;
+      color: #111;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 10px 18px;
+      border-radius: 30px;
+      box-shadow: 0 4px 10px rgba(12, 12, 12, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .back-button:hover {
+      background: #000;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Speed Passage</h1>
+
+    <div id="timer">Time Left: 07:00</div>
+
+    <select id="passage-select" onchange="startLevel(this.value)">
+      <option value="" disabled selected>Select Speed Passage</option>
+      <option value="1">Speed Passage 1</option>
+      <option value="2">Speed Passage 2</option>
+      <option value="3">Speed Passage 3</option>
+      <option value="4">Speed Passage 4</option>
+      <option value="5">Speed Passage 5</option>
+      <option value="6">Speed Passage 6</option>
+      <option value="7">Speed Passage 7</option>
+      <option value="8">Speed Passage 8</option>
+      <option value="9">Speed Passage 9</option>
+      <option value="10">Speed Passage 10</option>
+      <option value="11">Speed Passage 11</option>
+      <option value="12">Speed Passage 12</option>
+      <option value="13">Speed Passage 13</option>
+      <option value="14">Speed Passage 14</option>
+      <option value="15">Speed Passage 15</option>
+      <option value="16">Speed Passage 16</option>
+      <option value="17">Speed Passage 17</option>
+      <option value="18">Speed Passage 18</option>
+      <option value="19">Speed Passage 19</option>
+      <option value="20">Speed Passage 20</option>
+      <option value="21">Speed Passage 21</option>
+      <option value="22">Speed Passage 22</option>
+      <option value="23">Speed Passage 23</option>
+      <option value="24">Speed Passage 24</option>
+      <option value="25">Speed Passage 25</option>
+      <option value="26">Speed Passage 26</option>
+      <option value="27">Speed Passage 27</option>
+      <option value="28">Speed Passage 28</option>
+      <option value="29">Speed Passage 29</option>
+      <option value="30">Speed Passage 30</option>
+    </select>
+
+    <div id="passage-title" style="font-weight:600; margin-bottom:10px;">Select a passage above</div>
+
+    <div class="passage-input-wrapper">
+      <div class="original-passage" id="passage-display" oncontextmenu="return false"></div>
+
+      <div class="input-container">
+        <textarea id="typing-input" placeholder="Start typing here..." disabled></textarea>
+        <button id="submit-btn" disabled onclick="submitTyping()">Submit</button>
+      </div>
+    </div>
+
+    <!-- <div id="results"></div> -->
+    <div id="result-modal" class="modal">
+      <div class="modal-content">
+        <h2>Typing Results</h2>
+        <p id="modal-accuracy"></p>
+        <p id="modal-wpm"></p>
+        <button id="retry-btn">Retry</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="back-button" onclick="goBack()">&#8592;Back</div>
+  <!-- this is script of go to back Page -->
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+  <script>
+    const passages = {
+      1: `In the 17th century, India witnessed the rise of a great warrior—Chhatrapati Shivaji Maharaj. Brave, wise, and fearless, he challenged the mighty Mughal Empire. He was born on February 19, 1630, at the Shivneri Fort in Maharashtra. Once, Shivaji was invited to Agra by the Mughal emperor Aurangzeb. But instead of honoring him, Aurangzeb put Shivaji under house arrest.	But Shivaji was not one to give up. With sharp planning, he pretended to be sick. Every day, his men sent him baskets filled with sweets and fruits. One day, Shivaji hid inside one of the baskets along with his son Sambhaji.Guards were fooled and the basket was carried outside the palace. Shivaji escaped the Mughal trap and returned to Maharashtra safely. This daring escape became a legendary story of courage and intelligence. Shivaji’s bold move shook the Mughal Empire and inspired millions across generations.`,
+      2: `Kalidas was one of the greatest poets and playwrights in ancient India. He wrote in Sanskrit and created works that are still remembered today. His poetry was full of beauty, emotion, and deep meaning.Just like William Shakespeare in English literature, Kalidas knew how to express human feelings with powerful words. That is why people often call him “the Shakespeare of India.”One of his most famous plays is Abhijnanashakuntalam, a love story filled with drama and emotion. His poem Meghaduta, where a cloud carries a message from a lover, shows his imagination and creativity.Kalidas also wrote about kings, gods, nature, and life. His writing connects with people even today, across centuries.Though he lived long ago, Kalidas's words continue to inspire readers, writers, and poets. His stories prove that true art never fades.He remains a shining star in Indian literature, just like Shakespeare in the West.`,
+      3: `Atal Bihari Vajpayee, born on 25th December 1924, was not only a skilled politician but also a revered poet and orator. Known for his moderate political views and balanced diplomacy, he played a pivotal role in shaping modern India.As the Prime Minister, he led the nation through both progress and pressure. In 1998, India carried out a series of nuclear tests at Pokhran, boldly asserting its position on the global stage. Despite international sanctions, Vajpayee emphasized dialogue and peace, especially through his Lahore Bus Diplomacy with Pakistan.He also launched the Golden Quadrilateral Project, a massive highway network that transformed India’s infrastructure. His leadership style was marked by clarity, calmness, and conviction.Beyond politics, he was admired for his poetic sensitivity. His speeches combined intellect with emotion, earning him deep respect across party lines. Awarded the Bharat Ratna in 2015, Vajpayee's legacy lives on as a symbol of visionary leadership and national pride.`,
+      4: `Rohit Mehta, once a modest stationery shop owner in Surat, eventually metamorphosed into a prominent industrialist. His entrepreneurial journey was neither swift nor simple. It was punctuated by frequent setbacks, market volatility, and financial constraints.Initially, Rohit operated in a saturated local market where profit margins were marginal. To differentiate himself, he adopted an innovative pricing model and focused extensively on customer retention strategies. With meticulous planning and unyielding perseverance, he gradually expanded his operations.In 2010, he took a calculated risk by investing 12 lakh in a small-scale paper manufacturing unit. Though the ROI (Return on Investment) was sluggish at first, within 5 years, his annual turnover exceeded 31 crore.Rohit attributes his success to strategic delegation, time-bound execution, and fiscal discipline. He also emphasized that failure is merely a temporary deviation, not a final destination.Today, he mentors aspiring entrepreneurs and believes that resilience, adaptability, and financial literacy are non-negotiable traits in modern business.`,
+      5: `Millions of years ago, Earth was just a ball of hot gases and dust. Slowly, it cooled down and formed mountains, oceans, and air. Life began in the oceans as tiny cells. Over time, plants and animals appeared, and the planet turned green and full of life.Earth spins around the Sun, taking 365 days to complete one round. It also spins on its axis, giving us day and night. The perfect distance from the Sun gives Earth just the right amount of heat and light for life to survive.But now, Earth is in trouble. People are cutting trees, polluting air, and wasting water. Because of this, the planet is heating up. Ice is melting, animals are losing homes, and the weather is changing.Earth has always taken care of us. Now, it’s our turn to protect it. By planting trees, saving water, and reducing plastic, we can help Earth stay alive and beautiful.After all, we don’t have a second home.`,
+      6: "In the fast-paced world of software development, the role of a Java Developer stands out due to its stability, scalability, and wide-ranging applications. Java, being a platform-independent language, has been a cornerstone of enterprise-level solutions for decades. From banking systems to Android applications, Java powers a significant portion of today’s digital infrastructure.A Java Developer is expected to write efficient, reusable, and well-structured code. They often work with frameworks such as Spring Boot, Hibernate, and Maven to accelerate development and maintain code quality. Mastery over object-oriented programming (OOP) is essential, as Java is fundamentally built around these principles.Apart from just writing code, a modern Java Developer needs to understand RESTful APIs, microservices architecture, and version control systems like Git. Strong problem-solving skills, logical thinking, and debugging techniques are crucial to fix complex issues and improve system performance.In real-world scenarios, Java Developers often collaborate with front-end teams, QA testers, and DevOps engineers.",
+      7: "Python is one of the most powerful and beginner-friendly programming languages in the world today. It was created in the late 1980s by Guido van Rossum, a Dutch programmer, and officially released in 1991. Inspired by the ABC language, Python was designed with a vision: to be simple, readable, and effective. The name “Python” wasn’t from the snake, but from the British comedy show Monty Python’s Flying Circus.day,Python is used across a wide range of domains—from web development and data science to machine learning, AI, automation, and even cybersecurity. A Python Developer is someone who can build scalable solutions using this powerful tool. They may work on backend development using Django or Flask, automate repetitive tasks using scripts, or analyze data using libraries like Pandas and NumPy.One of Python’s greatest strengths is its clean syntax, which closely resembles English. This makes it easy to learn yet powerful enough to handle complex problems. A Python developer must also understand OOP concepts, APIs, and tools like Git, Docker, and cloud platforms.In teams, Python developers collaborate with data engineers, analysts, or DevOps teams to deliver complete and reliable solutions.",
+      8: "A SQL Developer is a specialist who works with databases to store, manage, and retrieve data efficiently. SQL, or Structured Query Language, was first developed by IBM in the early 1970s, as part of a project called System R. Later, in 1986, SQL became an ANSI (American National Standards Institute) standard and quickly became the most widely used language for relational databases.SQL Developers play a critical role in any data-driven organization. They write complex queries, procedures, and scripts to manage structured data stored in relational database systems like MySQL, PostgreSQL, Oracle, or SQL Server. Their work enables companies to generate reports, track trends, and make informed decisions.These developers must have a strong understanding of data modeling, joins, indexes, constraints, and normalization. Performance tuning and optimizing queries is also a key responsibility to ensure the system runs smoothly, especially with large datasets.In modern systems, SQL developers often work with backend teams, BI analysts, and data scientists to design and maintain scalable and secure databases.",
+      9: "Ratan Tata, one of India’s most respected industrialists, faced significant challenges when he took over the Tata Group in 1991. One of his biggest leadership tests came with TCS (Tata Consultancy Services), now India's largest IT services company. Back then, TCS was a promising yet undervalued division within the Tata empire, and Ratan Tata saw its immense potential long before others did.However, his ideas were met with skepticism. Many senior executives didn’t support his vision of giving TCS autonomy or expanding it globally. At the time, the group was heavily decentralized, and Ratan Tata’s push to bring all companies under a unified corporate structure was not welcomed by many.Despite resistance, he stood firm. He backed S. Ramadorai, who later became CEO of TCS, and together they laid the foundation for transforming the company into a global IT powerhouse. Ratan Tata believed in long-term investment, innovation, and empowering young leadership — values that helped TCS grow rapidly.Another bold move came in 2004, when TCS went public. This IPO was one of the largest in Indian history and marked a new era of transparency and accountability in Indian corporate culture.",
+      10: "The Ramayana is one of the most revered epics in Indian history. Composed by the sage Valmiki around 500 BCE, it is not merely a story but a guide to life, values, and dharma. It narrates the life of Lord Rama, the prince of Ayodhya, whose journey from royalty to exile, and eventually to victory, is filled with deep moral and emotional lessons.At its heart, the Ramayana teaches us about duty, sacrifice, loyalty, and righteousness. Rama, despite being the rightful heir to the throne, accepts 14 years of exile to honor his father’s word. His unwavering commitment to truth and justice sets an example of ideal leadership.Characters like Sita, who represents purity and strength, and Lakshmana, who embodies devotion and discipline, play crucial roles in shaping the narrative. Hanuman’s loyalty, courage, and service stand as a symbol of true bhakti (devotion).The battle against Ravana, the ten-headed king of Lanka, is not just a war of weapons but a fight between good and evil, ego and humility, desire and discipline. Ravana was powerful, knowledgeable, and respected—but his arrogance led to his fall.Even after centuries, the Ramayana continues to influence Indian culture, festivals, and values.",
+      11: "The Indian Army is one of the most powerful and respected military forces in the world. It is not just a defense organization — it is the backbone of our national security, the silent shield that protects every citizen's freedom. Whether it's a war at the borders, disaster relief in floods or earthquakes, or rescue operations in remote regions, the Indian Army is always the first to respond.Every soldier in the Indian Army is a symbol of discipline, courage, and selfless service. They endure extreme weather, dangerous terrains, and long separations from their families—not for fame or fortune, but for the love of the nation. From the icy peaks of Siachen Glacier to the jungles of the Northeast, their sacrifices are countless and often go unnoticed.The importance of the Army extends beyond war. In times of crisis, like the 2001 Gujarat earthquake or the 2014 Kashmir floods, it was the Indian Army that stepped in when all else failed. Their role in maintaining peace, stability, and national unity is unmatched.For young Indians, the Army represents honor, integrity, and patriotism. It teaches us that true strength lies not in weapons, but in duty, resilience, and courage under fire.",
+      12: "On March 8, 2014, Malaysia Airlines Flight MH370 took off from Kuala Lumpur at 12:41 a.m., bound for Beijing, carrying 239 people on board. But just less than an hour into the flight, the aircraft vanished from radar — and entered into what has become one of the greatest aviation mysteries of all time.Despite massive international search operations covering thousands of kilometers of ocean, the flight was never conclusively found. A few fragments, such as pieces of the wing (called flaperons), were later discovered on the shores of islands in the Indian Ocean. But the main fuselage, black box, and the truth behind its disappearance remain unknown to this day.MH370’s sudden loss shocked the world. The idea that a modern Boeing 777 equipped with advanced tracking systems could disappear without a trace was hard to accept. Many theories emerged — from mechanical failure to hijacking, and even deliberate sabotage — but none have been officially confirmed.The families of the passengers are still waiting for answers. Their grief has turned into a long battle for truth, transparency, and closure.The disappearance of MH370 is not just a tragedy;",
+      13: "Internships are often called the first step into the professional world, but for many students, they’re also the first taste of struggle. Behind the smiling LinkedIn posts and certificates lies a journey full of pressure, long hours, and self-doubtMost internships come with little or no pay, yet demand full-time dedication. Interns are expected to deliver like professionals, often with minimal guidance. They juggle between learning new tools, completing college assignments, and proving their worth in a short span of time.For many, the hardest part is not the work — but the feeling of being invisible. Ideas get ignored, efforts go unnoticed, and sometimes, even the most sincere work is met with silence. But it is in this environment that real growth happens. Interns learn time management, professional communication, and the importance of initiative.Some face rejections before even getting an internship. Others are forced to take roles outside their interests just to gain “experience.",
+      14: "Harshal and Jayesh weren’t just childhood friends — they were more like brothers. From the dusty playgrounds of their school days to the buzzing classrooms of college, their journey together never stopped. Even now, as they pursue their MCA, the bond they built in childhood still holds strong — unshaken, unbroken. Harshal has always been the calm and thoughtful one, the kind who listens deeply before speaking. Jayesh, in contrast, is full of energy — outspoken, brimming with ideas, and always ready to take risks. Like two halves of a whole, they balance each other perfectly. Over the years, they celebrated every milestone together — from school competitions to clearing tough exams, from their very first coding projects to internship victories. But what truly defined their friendship wasn’t just the happy times, it was the way they stood by each other through the lows. When Harshal once failed to secure an opportunity, Jayesh was there, not with advice, but with silent support.",
+      15: "Every morning, near the gates of a quiet temple, sat an old beggar named Raghav. His clothes were torn, his face wrinkled, and his eyes deep with stories — yet he never stretched his hand, nor did he utter a single word.People would walk past him, some tossing coins, some ignoring him altogether. He would simply smile in return, quietly folding his hands in gratitude.One day, a curious young man named Arjun approached him and asked, “Baba, why don’t you ask people for help like other beggars do? Don’t you need food?”Raghav smiled gently and replied, “Son, I may be poor in wealth, but I am rich in self-respect. If someone gives with heart, I accept. But I will never beg for what I don’t control. My hunger should not disturb someone else’s peace.”Arjun was stunned. He returned the next day with warm food, clothes, and a promise — “You will never have to sit here again.”Raghav blessed him but said, “Even if I rise, I want to rise with dignity. Not everyone who sits on the ground is helpless. Some are simply waiting for the right moment.",
+      16: "In the heart of Punjab, a young boy named Bhagat Singh grew up listening to stories of sacrifice and bravery. Born in 1907, he was deeply moved when his father and uncle were imprisoned during the freedom struggle. At just 12 years old, he visited the site of the Jallianwala Bagh massacre, where hundreds of innocent Indians were killed. That moment left a scar on his soul — and a mission in his heart.Bhagat Singh was not just brave; he was fearless, intelligent, and deeply patriotic. He believed that freedom was not just the absence of British rule, but the awakening of the Indian soul. He began writing articles, distributing pamphlets, and joining protests to raise awareness among the youth.In 1928, to avenge the death of Lala Lajpat Rai, Bhagat Singh and his companions killed British officer John Saunders, not out of hatred, but as a call for justice. Later, he and Batukeshwar Dutt threw bombs in the Central Legislative Assembly — not to hurt anyone, but to “make the deaf hear.” They voluntarily surrendered, using the trial as a platform to expose British cruelty.On March 23, 1931, Bhagat Singh was hanged at the age of just 23.",
+      17: "Once upon a time, in the vast land of India, four powerful economic pillars worked day and night to support the nation’s growth. Each had a different name, a different purpose, but all shared one dream — to make India strong, self-reliant, and prosperous. The first was Agriculture — the backbone of rural India. Known as the “Annadata,” it had fed millions for centuries. From Punjab’s wheat fields to Tamil Nadu’s rice paddies, agriculture kept India alive even in the toughest times. But it struggled too — with outdated tools, climate change, and low incomes.Then came Industry — bold and ambitious. From Tata Steel to Reliance Industries, this pillar created machines, materials, and employment. It built factories, powered cities, and gave India a name in manufacturing. But it too faced hurdles — lack of skilled workers, infrastructure, and global competition.The third pillar was Services — smart, modern, and rising fast. IT, banking, healthcare, tourism — all came under this umbrella. Thanks to companies like Infosys, TCS, and Wipro, India became the world’s outsourcing capital. Services now contribute the largest share to India's GDP.",
+      18: "India's Information Technology (IT) industry has grown from small coding firms to global tech giants. Today, it is one of the most competitive and dynamic sectors in the country — generating billions in revenue and employing millions of skilled professionals.At the heart of this competition are tech giants like TCS, Infosys, Wipro, HCL Technologies, and Tech Mahindra. Each one competes to deliver the best software solutions, cloud services, cybersecurity systems, and IT consulting to clients across the world. With digital transformation becoming a necessity post-COVID, the demand for IT services has skyrocketed — and so has the race for talent, innovation, and market share.But the competition isn’t just between Indian companies. Global players like Accenture, IBM, Capgemini, and Cognizant also operate heavily in India. They attract top talent with higher salaries and global exposure, pushing Indian firms to upgrade their offerings and invest more in R&D.Startups and mid-level tech firms also add to the heat. With innovation in AI, blockchain, machine learning, and data analytics, even small players can disrupt the big ones.",
+      19: "In today’s fast-paced world, where stress and anxiety have become common, yoga stands as a timeless solution for a healthier life. Originating from ancient India, yoga is not just a physical exercise — it is a way of life, blending the body, mind, and soul in harmony.Yoga includes asanas (postures), pranayama (breathing techniques), and dhyana (meditation). These practices help improve flexibility, increase strength, and enhance concentration. More importantly, yoga helps reduce mental tension, bringing peace to the mind and emotional balance to life.Students, professionals, homemakers, or elderly people — yoga suits everyone. For students, it improves memory and focus. For office workers, it relieves back pain and stress. For the elderly, it supports better mobility and breathing. Even just 20 minutes of daily yoga can make a visible difference in energy levels and mood.In modern times, yoga has also gained international recognition. International Yoga Day, celebrated on June 21, shows the world’s appreciation of India’s ancient gift. From schools to corporate offices, yoga is now being adopted as a daily wellness activity.Moreover, yoga does not require expensive equipment or gym memberships.",
+      20: "In the remote corners of the Himalayas, standing tall at 6,638 meters, lies Mount Kailash — not just a mountain, but a symbol of mystery, divinity, and eternal energy. It is believed to be the abode of Lord Shiva, the destroyer and transformer in Hindu mythology.According to ancient scriptures, Lord Shiva resides at the peak of Mount Kailash, meditating in deep silence. His divine presence makes this mountain a sacred site for Hindus, Buddhists, Jains, and Bon followers. It is said that a single parikrama (circumambulation) around Kailash can wash away the sins of a lifetime.Despite its spiritual pull, no one has ever climbed Mount Kailash. Strange tales surround it — compasses stop working, time seems to move differently, and climbers mysteriously fall ill before reaching the summit. Some believe the mountain is protected by divine energy, forbidding humans from stepping on its sacred peak.Mount Kailash is also said to be the center of the world, from where four major rivers originate — the Indus, Sutlej, Brahmaputra, and Karnali. Interestingly, its perfectly symmetrical shape has puzzled scientists and geologists for years.",
+      21: "Fast food has become a big part of modern life. With busy schedules and little time to cook, many people turn to fast food for a quick and tasty meal. But the big question is — is fast food good or bad for us? On the positive side, fast food is convenient, affordable, and widely available. It saves time for students, office workers, and travelers. Many fast-food chains have also started offering healthier options, like salads, baked items, and fruit-based drinks. For people living in cities, fast food is often the easiest solution to hunger in a rush.However, the negative side cannot be ignored. Most fast food items are high in fat, sugar, salt, and calories, and low in nutrients. Regular consumption of such food can lead to obesity, heart disease, diabetes, and other health issues. Also, many fast food items are deep-fried or made with processed ingredients that are harmful in the long run.Children and teenagers are the biggest consumers, and over time, it can lead to unhealthy eating habits. Additionally, fast food culture reduces the importance of home-cooked, balanced meals.",
+      22: "URI: The Surgical Strike is a powerful Indian war film, based on a real incident that took place in September 2016. The movie pays tribute to the bravery of the Indian Army, which carried out a daring mission across the border in response to a deadly terrorist attack.On 18th September 2016, four heavily armed terrorists attacked the Indian Army base in Uri, Jammu & Kashmir, killing 19 Indian soldiers. The nation was shocked and demanded justice. In reply, the Indian Army, under the guidance of the Indian government, launched a surgical strike on 29th September. Special forces crossed the Line of Control (LoC) and destroyed several terrorist camps inside Pakistan-occupied Kashmir — without suffering any Indian casualties.The 2019 film “URI,” directed by Aditya Dhar and starring Vicky Kaushal, showcased this mission with intensity, emotion, and patriotism. The line How’s the Josh? High Sir! became iconic across India, filling every Indian heart with pride.The movie not only highlighted military strength but also honored the families of soldiers and their sacrifices.",
+      23: "India’s Chandrayaan Mission is a symbol of our growing strength in space exploration. Developed by ISRO (Indian Space Research Organisation), the Chandrayaan program aims to explore and study the Moon’s surface scientifically.The first mission, Chandrayaan-1, was launched in 2008. It was India’s first mission to the Moon and successfully discovered water molecules on the lunar surface, a major breakthrough for the global space community. This achievement placed India among the elite group of nations with deep-space capabilities.In 2019, ISRO launched Chandrayaan-2, which had an orbiter, a lander named Vikram, and a rover called Pragyan. While the orbiter continues to function successfully, the lander unfortunately crash-landed during descent. Despite this setback, India was praised globally for its advanced technology and low mission cost.The real turning point came in 2023 with Chandrayaan-3. On August 23, 2023, India became the first country to land on the Moon's south pole region successfully. The lander “Vikram” and rover “Pragyan” transmitted valuable data, marking a historic achievement for India and the world.",
+      24: "India’s journey into the nuclear age is a story of courage, planning, secrecy, and science. India conducted its first nuclear test in 1974, called “Smiling Buddha”, under the leadership of Prime Minister Indira Gandhi. The test was carried out in the desert region of Pokhran, Rajasthan, and marked India’s entry into the group of nuclear-capable nations.However, the most significant and bold move came in 1998, when India conducted five underground nuclear tests under Operation Shakti, again in Pokhran. The mission was led by Prime Minister Atal Bihari Vajpayee and executed by top scientists including Dr. A.P.J. Abdul Kalam and Dr. R. Chidambaram.The planning was top-secret. Even top officials in other departments were unaware of the mission. Scientists worked at night and wore army uniforms to avoid attention. Satellite surveillance by foreign countries like the USA was cleverly avoided using camouflage and precise timing. The tests were successfully conducted between 11 and 13 May 1998, making global headlines.",
+      25: "India is rapidly advancing in modern defence technologies to strengthen its security and reduce dependency on foreign nations. Under the vision of “Atmanirbhar Bharat”, India is focusing on developing indigenous weapons, drones, missiles, and surveillance systems.One of the key players behind this progress is DRDO (Defence Research and Development Organisation). DRDO has developed cutting-edge systems like the Agni and Prithvi missile series, BrahMos supersonic cruise missile (in collaboration with Russia), and Astra air-to-air missile. These systems provide strong strategic capabilities to the Indian Armed Forces.Recently, India successfully tested the Agni-5 missile, which has a range of over 5,000 km and can carry nuclear warheads. It places India among the few nations with ICBM (Intercontinental Ballistic Missile) technology.India has also developed Swarm drones – small, AI-powered flying machines that can attack in groups. They are lightweight, hard to detect, and very effective in modern warfare. Another major step is the Unmanned Aerial Vehicles (UAVs) like Rustom, Tapas, and Ghatak",
+      26: "Lord Shiva, also known as Mahadev, is one of the most powerful and beloved gods in Hindu mythology. He is part of the Holy Trinity — Brahma the creator, Vishnu the preserver, and Shiva the destroyer. But destruction here doesn't mean evil — it means transformation, the end of negativity and the beginning of new life. Shiva is known for his simple and meditative lifestyle. He lives on Mount Kailash, wears a snake around his neck, a tiger skin around his waist, and the river Ganga flows from his matted hair. His third eye represents wisdom, and when opened, it can burn evil into ashes. One of the most famous stories is that of Neelkanth. During the Samudra Manthan (churning of the ocean), a deadly poison called Halahala emerged. To save the universe, Shiva drank the poison, but held it in his throat, which turned blue. That’s why he is called Neelkanth — the one with the blue throat. Shiva is also known as Ardhanarishwar, a half-man and half-woman form that shows the perfect balance of masculine and feminine energy. His consort, Goddess Parvati, represents love and strength.",
+      27: "Bharat is the traditional and constitutional name of India, rooted deeply in ancient Indian history and culture. The name 'Bharat' comes from King Bharata, a legendary emperor mentioned in Hindu scriptures like the Mahabharata and the Puranas, who was known for his bravery, wisdom, and devotion to dharma. It is believed that the land ruled by King Bharata was called 'Bharatvarsha', meaning the land of Bharata. According to Vishnu Purana, the region that lies south of the Himalayas and north of the ocean is known as Bharatvarsha, where the descendants of Bharata reside. The name symbolizes unity, heritage, and a deep connection to the country's spiritual and historical roots. In the Indian Constitution (Article 1), it is written: 'India, that is Bharat, shall be a Union of States', confirming the dual identity. While 'India' came from the Greek and Latin derivation of the Indus River, 'Bharat' is the native, ancient name representing the soul of the nation. So, Bharat is not just a name — it reflects the cultural, philosophical, and civilizational identity of the Indian subcontinent from Vedic times.",
+      28: "Independence Day of India is celebrated every year on 15th August to honor the country’s freedom from British rule in 1947. After nearly 200 years of struggle, sacrifice, and countless movements led by freedom fighters like Mahatma Gandhi, Subhas Chandra Bose, Bhagat Singh, Jawaharlal Nehru, and many others, India finally achieved independence. On this historic day, Jawaharlal Nehru, the first Prime Minister of independent India, hoisted the national flag at the Red Fort in Delhi and delivered the famous speech, 'Tryst with Destiny'. Since then, 15th August is observed as a national holiday across the country, filled with patriotic celebrations, cultural events, flag hoisting ceremonies, and parades. Schools, colleges, and government institutions organize various programs to pay tribute to the brave heroes of our nation. The Red Fort ceremony in Delhi is the main highlight, where the Prime Minister hoists the national flag and addresses the nation. Independence Day reminds us of the value of freedom, the price paid by our ancestors, and the responsibility we hold as citizens to protect our democracy.",
+      29: "Rani Lakshmibai, famously known as Jhansi Ki Rani, was one of the most courageous and iconic figures of India’s First War of Independence in 1857. Born as Manikarnika in 1828 in Varanasi, she was trained in horse riding, sword fighting, and archery from a young age. After marrying Raja Gangadhar Rao of Jhansi, she became the Queen of Jhansi and took on the name Lakshmibai. After the death of her husband and with no biological heir, the British East India Company tried to annex Jhansi under the Doctrine of Lapse. But Rani Lakshmibai refused to give up her kingdom. She declared, 'Main apni Jhansi nahi doongi' and bravely led her troops into battle against the British. Dressed as a warrior, carrying her infant son on her back, and wielding two swords, she became a symbol of resistance and valor. Her courage inspired many Indians to rise against British rule. Despite being outnumbered and betrayed by allies, she fought valiantly till her last breath and died on June 18, 1858, on the battlefield near Gwalior. Rani Lakshmibai is remembered as a fearless warrior, a patriot, and a symbol of women’s strength and nationalism.",
+      30: "Pratibha Patil made history by becoming the first woman President of India, serving from 2007 to 2012. Born on December 19, 1934, in Jalgaon, Maharashtra, she pursued law and politics at a young age. She began her political career as a member of the Maharashtra Legislative Assembly at just 27 years old. Over the years, she held several important roles, including Deputy Minister, Cabinet Minister, and Governor of Rajasthan. In 2007, she was elected as the 12th President of India, breaking a major gender barrier in Indian politics. Her election was a significant moment for the country, symbolizing the growing participation of women in leadership roles. As President, she emphasized education, women empowerment, and social welfare. Though her presidency was largely ceremonial as per the Indian Constitution, she inspired many with her calm demeanor, integrity, and dedication to public service. Her journey from a small-town girl to the highest constitutional post in India is a powerful example of determination, hard work, and breaking stereotypes. Pratibha Patil’s legacy remains an important milestone in India’s democratic and social progress.",
+    };
+
+    let currentLevel = null;
+    let startTime = null;
+    let timerInterval = null;
+    const totalTimeSeconds = 7 * 60; // 7 minutes
+
+    const timerDisplay = document.getElementById("timer");
+    const passageTitle = document.getElementById("passage-title");
+    const passageDisplay = document.getElementById("passage-display");
+    const typingInput = document.getElementById("typing-input");
+    const submitBtn = document.getElementById("submit-btn");
+    const resultsDiv = document.getElementById("results");
+    const passageSelect = document.getElementById("passage-select");
+
+    let currentWordIndex = 0;
+    let passageWords = [];
+
+    function startLevel(level) {
+      level = parseInt(level);
+      if (!level || !passages[level]) {
+        alert("Invalid level selected!");
+        return;
+      }
+
+      clearInterval(timerInterval);
+
+      currentLevel = level;
+      passageTitle.textContent = `Speed Passage ${level}`;
+
+      passageWords = passages[level].split(/\s+/);
+      passageDisplay.innerHTML = passageWords.map((w, i) => `<span id="word-${i}">${w}</span>`).join(" ");
+
+      typingInput.value = "";
+      typingInput.disabled = false;
+      typingInput.focus();
+
+      submitBtn.disabled = false;
+
+      currentWordIndex = 0;
+      highlightWord(currentWordIndex);
+
+      startTime = Date.now();
+
+
+      updateTimer();
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+
+
+    function calculateWPM(input, startTime) {
+      const now = Date.now();
+      let elapsedMinutes = (now - startTime) / 1000 / 60;
+
+      // Minimum 1 second to avoid 0 WPM
+      if (elapsedMinutes < 1 / 60) elapsedMinutes = 1 / 60;
+
+      const wordsTyped = input.trim().split(/\s+/).filter(w => w.length > 0).length;
+
+      return wordsTyped / elapsedMinutes;
+    }
+
+
+    function updateTimer() {
+      const elapsed = Math.floor((Date.now() - startTime) / 1000);
+      const remaining = totalTimeSeconds - elapsed;
+
+      const minutes = String(Math.floor(Math.max(remaining, 0) / 60)).padStart(2, "0");
+      const seconds = String(Math.max(remaining, 0) % 60).padStart(2, "0");
+      timerDisplay.textContent = `Time Left: ${minutes}:${seconds}`;
+
+      if (remaining <= 0) {
+        clearInterval(timerInterval);
+        autoSubmit();
+      }
+    }
+
+
+    function highlightWord(index) {
+      document.querySelectorAll("#passage-display span").forEach((span, i) => {
+        span.classList.remove("current-word"); // only current word yellow
+        if (i === index) {
+          span.classList.add("current-word");
+        }
+      });
+    }
+
+    function normalizeWord(word) {
+      return word
+        .replace(/[‘’]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/[–—]/g, '-');
+    }
+
+    function checkWord() {
+      const typed = typingInput.value.trim().split(/\s+/);
+      const spans = document.querySelectorAll("#passage-display span");
+
+      for (let i = 0; i < typed.length; i++) {
+        if (i >= passageWords.length) break;
+
+        const typedWord = normalizeWord(typed[i]);
+        const originalWord = normalizeWord(passageWords[i]);
+
+        if (typedWord === originalWord) {
+          spans[i].classList.remove("wrong-word");
+          spans[i].classList.add("past-word"); // grey
+        } else {
+          spans[i].classList.remove("past-word");
+          spans[i].classList.add("wrong-word"); // red
+        }
+      }
+
+      currentWordIndex = typed.length;
+      highlightWord(currentWordIndex);
+    }
+
+
+    // ✅ Event listener
+    typingInput.addEventListener("keydown", (e) => {
+
+      // Block paste via Ctrl+V or Command+V
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "v") {
+        e.preventDefault();
+      }
+
+      // Handle word check on space or enter
+      if (e.key === "Enter") {
+        e.preventDefault();
+        checkWord();
+      }
+
+      if (e.key === " ") {
+        setTimeout(() => {
+          checkWord();
+        }, 0);
+      }
+    });
+
+    // Extra safety for paste from mouse/right-click
+    typingInput.addEventListener("paste", (e) => {
+      e.preventDefault();
+    });
+
+
+    function normalizeChar(char) {
+      if (char === '’' || char === '‘') return "'";
+      if (char === '“' || char === '”') return '"';
+      if (char === '–' || char === '—') return '-';
+      return char;
+    }
+
+    function calculateAccuracy(input, original) {
+      const typedWords = input.trim().split(/\s+/);
+      const originalWords = original.trim().split(/\s+/);
+
+      if (typedWords.length === 0) return 0;
+
+      let correctChars = 0;
+      let totalChars = 0;
+
+      for (let i = 0; i < typedWords.length; i++) {
+        const typed = typedWords[i];
+        const orig = originalWords[i] || "";
+
+        const len = Math.max(typed.length, orig.length);
+        totalChars += len;
+
+        for (let j = 0; j < len; j++) {
+          if (normalizeChar(typed[j]) === normalizeChar(orig[j])) correctChars++;
+        }
+      }
+
+      return totalChars === 0 ? 0 : (correctChars / totalChars) * 100;
+    }
+
+
+    function showResultsModal(accuracy, wpm, timeTakenSeconds) {
+      const minutes = Math.floor(timeTakenSeconds / 60);
+      const seconds = timeTakenSeconds % 60;
+
+      document.getElementById("modal-accuracy").textContent = `Accuracy: ${accuracy.toFixed(2)}%`;
+      document.getElementById("modal-wpm").textContent = `WPM: ${wpm.toFixed(2)}`;
+
+
+      let modalTime = document.createElement("p");
+      modalTime.textContent = `Time Taken: ${minutes}m ${seconds}s`;
+      modalTime.classList.add("time-taken");
+
+      const modalContent = document.querySelector("#result-modal .modal-content");
+
+      // Remove previous timeTaken p if exists
+      const oldTime = modalContent.querySelector(".time-taken");
+      if (oldTime) oldTime.remove();
+
+
+      const retryBtn = document.getElementById("retry-btn");
+      modalContent.insertBefore(modalTime, retryBtn);
+
+      const modal = document.getElementById("result-modal");
+      modal.style.display = "flex";
+
+      // Retry button
+      retryBtn.onclick = () => {
+        modal.style.display = "none";
+        startLevel(currentLevel); // same passage reset
+      };
+    }
+
+
+    function submitTyping() {
+      if (!currentLevel) return;
+
+      clearInterval(timerInterval);
+
+      typingInput.disabled = true;
+      submitBtn.disabled = true;
+
+      const userInput = typingInput.value.trim();
+      const originalText = passages[currentLevel];
+
+      const accuracy = calculateAccuracy(userInput, originalText);
+      const wpm = calculateWPM(userInput, startTime);
+
+      const timeTaken = Math.floor((Date.now() - startTime) / 1000); // seconds
+      showResultsModal(accuracy, wpm, timeTaken);
+    }
+
+    function autoSubmit() {
+      if (!currentLevel) return;
+
+      typingInput.disabled = true;
+      submitBtn.disabled = true;
+
+      const userInput = typingInput.value.trim();
+      const originalText = passages[currentLevel];
+
+      const accuracy = calculateAccuracy(userInput, originalText);
+      const wpm = calculateWPM(userInput, startTime);
+
+      const timeTaken = Math.floor((Date.now() - startTime) / 1000); // seconds
+      showResultsModal(accuracy, wpm, timeTaken);
+    }
+
+  </script>
+</body>
+
+</html>

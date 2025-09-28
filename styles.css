@@ -1,0 +1,316 @@
+    /* this css is used for only dashboard1.html */
+    /* Body background image and basic styling */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url('1.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      overflow-x: hidden;
+      /* <-- scroll bar remove */
+    }
+
+    .navbar {
+      background-color: rgba(0, 0, 0, 0.7);
+      /* semi-transparent black background */
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      flex-wrap: wrap;
+      width: auto;
+      /*ye line jo upar wala navbar hai use control karne ke liye hai */
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo a {
+      font-size: 28px;
+      font-weight: bold;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 2px;
+      transition: color 0.3s ease;
+    }
+
+    .logo a:hover {
+      color: #3498db;
+      /* Blue color when hovered */
+    }
+
+    /* Links ko adjust karne ke liye */
+    .nav-links {
+      list-style-type: none;
+      display: flex;
+      flex-wrap: wrap;
+      /* line break allowed */
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+
+    .nav-links li {
+      flex: 0 0 auto;
+      /* shrink nahi hoga, bas wrap karega */
+    }
+
+    .nav-links li a {
+      color: #ecf0f1;
+      text-decoration: none;
+      font-size: 16px;
+      white-space: nowrap;
+      /* naam break na ho */
+    }
+
+    .nav-links li a:hover {
+      color: #3498db;
+      /* Blue color when hovered */
+      transform: scale(1.1);
+      /* Slight zoom effect */
+    }
+
+    /* Active link highlighting */
+    .nav-links li a.active {
+      color: #3498db;
+    }
+
+    /* Responsive design for mobile */
+    @media (max-width: 900px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .nav-links li a {
+        font-size: 20px;
+      }
+    }
+
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .navbar {
+      background-color: #464141;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo a {
+      color: #ecf0f1;
+      font-size: 24px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style-type: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links li a {
+      color: #ecf0f1;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .nav-links li a:hover {
+      color: #3498db;
+    }
+
+    /* General body styling */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f7f6;
+    }
+
+    /* isme jo uparwala patta uski css hai Styling for navbar */
+    .navbar {
+      background-color: #030303;
+      padding: 20px 30px;
+      /* Increased padding for better spacing */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      /* Added shadow for a sleek look */
+      position: relative;
+      z-index: 10;
+      border-bottom: 3px solid #3498db;
+      /* Subtle border at the bottom of navbar */
+    }
+
+    .logo a {
+      color: #ecf0f1;
+      font-size: 28px;
+      text-decoration: none;
+      font-weight: bold;
+      letter-spacing: 2px;
+      /* Spacing for a more stylish look */
+    }
+
+    .nav-links {
+      list-style-type: none;
+      display: flex;
+      gap: 30px;
+      /* Increased gap for better spacing */
+    }
+
+    .nav-links li a {
+      color: #ecf0f1;
+      text-decoration: none;
+      font-size: 18px;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .nav-links li a:hover {
+      color: #3498db;
+      transform: scale(1.1);
+      /* Added a hover effect with scaling */
+    }
+
+    /* Styling for user profile section */
+    .user-profile {
+      display: flex;
+      align-items: center;
+      position: fixed;
+      /* Keeps the profile fixed on the page */
+      top: 100px;
+      /* Space from navbar */
+      right: 20px;
+      background-color: rgba(0, 0, 0, 0.6);
+      /* Semi-transparent background */
+      padding: 10px 20px;
+      border-radius: 50px;
+      /* Rounded corners for a modern look */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      /* Added shadow for depth */
+    }
+
+    .user-image {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      /* Circular image */
+      margin-right: 10px;
+      border: 2px solid #3498db;
+      /* Border around the profile image */
+    }
+
+    .user-name {
+      color: #ecf0f1;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.3);
+      /* Added text shadow for better visibility */
+    }
+
+    /* Optional: Mobile responsive tweaks */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        align-items: center;
+        padding: 15px;
+      }
+
+      .nav-links {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .user-profile {
+        top: 120px;
+        /* Adjusted for mobile */
+        right: 15px;
+      }
+    }
+
+    /* Hamburger Icon */
+    .hamburger {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      font-size: 28px;
+      cursor: pointer;
+      color: #ffffff;
+      z-index: 1001;
+    }
+
+    /* Sidebar hidden by default */
+    /* Sidebar hidden by default */
+    .sidebar {
+      position: fixed;
+      top: 82px;
+      /* pehle 0px tha, ab navbar ke neeche shift kar diya */
+      left: -200px;
+      width: 200px;
+      height: 100%;
+      background: #000000;
+      padding-top: 20px;
+      /* upar se thoda padding */
+      transition: left 0.3s ease;
+      z-index: 1000;
+    }
+
+
+    /* Sidebar Links */
+    .sidebar a {
+      display: block;
+      padding: 12px 20px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    .sidebar a:hover {
+      background: #4d4c4c;
+    }
+
+    /* Hamburger Icon */
+    .hamburger {
+      position: fixed;
+      /* navbar ke sath chalega */
+      top: 24px;
+      left: 24px;
+      font-size: 30px;
+      cursor: pointer;
+      color: #fff;
+      /* white for better visibility */
+      z-index: 1100;
+      /* logo se upar rahe */
+    }
+
+    /* Logo Icon ke liye extra spacing */
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      /* image aur text ke beech gap */
+      margin-left: 60px;
+      /* hamburger se door rakhne ke liye */
+    }
+
+    .logo img {
+      width: 40px;
+      height: 40px;
+    }

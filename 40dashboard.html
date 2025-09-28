@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Typist Guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="ty.png" type="image/png"> <!-- Favicon -->
+</head>
+
+<body>
+  <!-- Navbar Section -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="ty.png" alt="Typist Guide Icon" class="logo-icon">
+      <a href="40dashboard.html">Typist Guide</a>
+    </div>
+    <ul class="nav-links">
+       <li><a href="speedpractice40.html">Speed Practice</a></li>
+      <li><a href="lettertyping40.html">Letter Typing</a></li>
+      <li><a href="speedpass40.html">Speed Passage</a></li>
+      <li><a href="mcq.html">MCQ</a></li>
+</ul>
+  </nav>
+  <!-- Hamburger Menu (Top-Left) -->
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+  <!-- Sidebar Menu -->
+  <div class="sidebar" id="sidebar">
+    <p> 40 WPM </p>
+    <a href="profile.jsp">Profile</a>
+    <a href="exam.html">Examination</a>
+    <a href="index.html">Logout</a>
+
+  </div>
+
+
+</body>
+
+</html>
+
+
+<script>
+function toggleMenu() {
+  const sidebar = document.getElementById("sidebar");
+  if (sidebar.style.left === "0px") {
+    sidebar.style.left = "-200px"; // close
+  } else {
+    sidebar.style.left = "0px"; // open
+  }
+}
+
+// Close sidebar if click happens outside
+document.addEventListener("click", function(event) {
+  const sidebar = document.getElementById("sidebar");
+  const hamburger = document.querySelector(".hamburger");
+
+  // check: agar click sidebar ya hamburger ke andar nahi hua
+  if (sidebar.style.left === "0px" &&
+      !sidebar.contains(event.target) &&
+      !hamburger.contains(event.target)) {
+    sidebar.style.left = "-200px"; // close sidebar
+  }
+});
+</script>

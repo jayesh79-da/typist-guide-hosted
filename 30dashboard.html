@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Typist Guide</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="ty.png" type="image/png">
+</head>
+
+<body>
+  <!-- Navbar Section -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="ty.png" alt="Typist Guide Icon" class="logo-icon">
+      <a href="30dashboard.html">Typist Guide</a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="btt.html">Basic Typing</a></li>
+      <li><a href="speedpractice.html">Speed Practice</a></li>
+      <li><a href="lettertyping.html">Letter Typing</a></li>
+      <li><a href="email.html">Email</a></li>
+      <li><a href="speedpass.html">Speed Passage</a></li>
+      <li><a href="mcq.html">MCQ</a></li>
+</ul>
+  </nav>
+   <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+  <!-- Sidebar Menu -->
+  <div class="sidebar" id="sidebar">
+    <p align = 'center'> 30 WPM </p>
+    <a href="profile.jsp">Profile</a>
+    <a href="exam.html">Examination</a>
+    <a href="index.html">❮❮ Logout</a>
+
+  </div>
+</body>
+
+</html>
+
+
+<script>
+function toggleMenu() {
+  const sidebar = document.getElementById("sidebar");
+  if (sidebar.style.left === "0px") {
+    sidebar.style.left = "-200px"; // close
+  } else {
+    sidebar.style.left = "0px"; // open
+  }
+}
+
+
+document.addEventListener("click", function(event) {
+  const sidebar = document.getElementById("sidebar");
+  const hamburger = document.querySelector(".hamburger");
+
+
+  if (sidebar.style.left === "0px" &&
+      !sidebar.contains(event.target) &&
+      !hamburger.contains(event.target)) {
+    sidebar.style.left = "-200px";
+  }
+});
+</script>

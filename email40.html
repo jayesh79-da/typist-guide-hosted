@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Typing Practice</title>
+  <link rel="icon" href="ty.png" type="image/png">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(120deg, #a1c4fd, #c2e9fb);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+    }
+
+    /* Main container */
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      width: 95%;
+      max-width: 1000px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+    }
+
+    /* Dropdown select above container content */
+    .select-email-container {
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .select-email-container label {
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    /* Timer inside container, top-center */
+    .timer-container {
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #4a90e2;
+    }
+
+    /* Inner content: left-right */
+    .content-area {
+      display: flex;
+      gap: 30px;
+    }
+
+    /* Sample email & typing area */
+    .sample-email,
+    .typing-area {
+      flex: 1;
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: inset 0 0 8px #e0e0e0;
+    }
+
+    .sample-email h2 {
+      color: #4a90e2;
+      margin-bottom: 15px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 2px solid #ccc;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: #4a90e2;
+      outline: none;
+    }
+
+    .feedback {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #2ecc71;
+    }
+
+    .submit-btn {
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: #4a90e2;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+      background: #357ab7;
+    }
+
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      padding: 10px 16px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.85);
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 999;
+    }
+
+    .back-button:hover {
+      background: #070202;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* Result Dialog */
+    .result-dialog {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      text-align: center;
+      max-width: 400px;
+    }
+
+    .result-dialog h2 {
+      margin-bottom: 15px;
+      color: #4a90e2;
+    }
+
+    .result-dialog p {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .retry-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      background: #4a90e2;
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .retry-btn:hover {
+      background: #357ab7;
+    }
+
+    /* Overlay for background blur */
+    .dialog-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(5px);
+      /* background blur */
+      background: rgba(0, 0, 0, 0.2);
+      z-index: 999;
+    }
+
+    /* Dialog box bigger */
+    .result-dialog {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      padding: 40px 50px;
+      /* bada padding */
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      text-align: center;
+      max-width: 500px;
+    }
+
+    .result-dialog h2 {
+      margin-bottom: 20px;
+      color: #4a90e2;
+    }
+
+    .result-dialog p {
+      margin: 12px 0;
+      font-size: 17px;
+    }
+
+    .retry-btn {
+      margin-top: 25px;
+      padding: 12px 25px;
+      border-radius: 10px;
+      border: none;
+      background: #4a90e2;
+      color: #fff;
+      cursor: pointer;
+      font-size: 17px;
+      transition: 0.3s;
+    }
+
+    .retry-btn:hover {
+      background: #357ab7;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Dropdown select
+    <div class="top-bar" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+      <div class="select-email-container" style="flex:none; font-size:16px;">
+        <label for="email-select">Select Email Template:</label>
+        <select id="email-select" onchange="updateSampleEmail()"
+          style="width:200px; padding:6px 10px; border-radius:6px; border:1px solid #ccc;">
+          <option value="casual1">Casual Email 1</option>
+          <option value="casual2">Casual Email 2</option>
+          <option value="business1">Business Email 1</option>
+          <option value="business2">Business Email 2</option>
+          <option value="complaint1">Complaint Email 1</option>
+          <option value="complaint2">Complaint Email 2</option>
+        </select>
+      </div>
+
+      <div class="timer-container" style="flex:none; font-weight:bold; color:#4a90e2;">
+        Time: <span id="timer">7:00</span>
+      </div>
+    </div> -->
+
+
+    <!-- Dropdown remains above container -->
+    <div class="select-email-container" style="margin-bottom:20px; font-size:16px;">
+      <label for="email-select">Select Email Template:</label>
+      <select id="email-select" onchange="updateSampleEmail()"
+        style="width:200px; padding:6px 10px; border-radius:6px; border:1px solid #ccc;">
+        <option value="casual1">Casual Email 1</option>
+        <option value="casual2">Casual Email 2</option>
+        <option value="business1">Business Email 1</option>
+        <option value="business2">Business Email 2</option>
+        <option value="complaint1">Complaint Email 1</option>
+        <option value="complaint2">Complaint Email 2</option>
+      </select>
+    </div>
+
+    <div class="content-area" style="display:flex; gap:30px;">
+      <!-- Left: Sample Email -->
+      <div class="sample-email" style="flex:1;">
+        <h2>Sample Email</h2>
+        <div class="sample-content">
+          <p id="email-to"><strong>To:</strong> someone@example.com</p>
+          <p id="email-subject"><strong>Subject:</strong> Email Typing Practice</p>
+          <p><strong>Body:</strong></p>
+          <p id="email-body">Hello, this is a sample email.</p>
+        </div>
+      </div>
+
+      <!-- Right: Typing Area -->
+      <div class="typing-area" style="flex:1; display:flex; flex-direction:column; align-items:center;">
+
+        <!-- Timer above textarea, middle -->
+        <div class="timer-container" style="font-weight:bold; color:#4a90e2; margin-bottom:10px;">
+          Time: <span id="timer">7:00</span>
+        </div>
+
+        <div style="width:100%;">
+          <div class="input-field">
+            <label for="to">To:</label>
+            <input type="email" id="to" placeholder="Enter recipient's email">
+          </div>
+          <div class="input-field">
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" placeholder="Enter subject">
+          </div>
+          <div class="input-field">
+            <label for="body">Body:</label>
+            <textarea id="body" placeholder="Write your message..." rows="10" style="width:100%;"></textarea>
+          </div>
+          <div class="feedback" id="feedback" style="text-align:center; font-weight:bold; color:#2ecc71;">Keep typing!
+          </div>
+          <button class="submit-btn" onclick="submitEmail()" style="margin-top:10px;">Submit Email</button>
+        </div>
+
+      </div>
+    </div>
+
+
+    <div class="back-button" onclick="goBack()">&#8592; Back</div>
+
+    <!-- Result Dialog -->
+    <!-- Overlay div -->
+    <div class="dialog-overlay" id="dialogOverlay"></div>
+    <div class="result-dialog" id="resultDialog">
+      <h2>Time's up!</h2>
+      <p id="resultTime">Time Taken: 0:00</p>
+      <p id="resultProgress">Progress: 0%</p>
+      <p id="resultMarks">Your Marks: 0/5</p>
+      <button class="retry-btn" onclick="retryTest()">Retry</button>
+    </div>
+
+    <script>
+      let timeRemaining = 7 * 60;
+      let timerInterval;
+      let currentEmail = 'casual1';
+
+      const emailTemplate = {
+        casual1: { to: "friend@example.com", subject: "Casual Email 1", body: "Hey! How are you doing these days? It has been quite a while since we last met, so let’s definitely plan a time to catch up soon together." },
+        casual2: { to: "buddy@example.com", subject: "Casual Email 2", body: "Hello! I just wanted to check in and see how you have been doing recently. Hope everything is going well with you, both personally and professionally these days." },
+        business1: { to: "boss@example.com", subject: "Business Email 1", body: "Dear Sir, I hope you are doing well. Please find the detailed report attached with this message. Kindly review the same at your convenience and provide your valuable feedback." },
+        business2: { to: "team@example.com", subject: "Business Email 2", body: "Hello Team, I kindly request you to ensure that all assigned tasks are completed before the end of the day today, as discussed earlier during our meeting and shared task schedule." },
+        complaint1: { to: "support@example.com", subject: "Complaint Email 1", body: "Hello, I wish to inform you that I am quite dissatisfied with the quality of your service recently, as it did not meet the standards and expectations I had earlier." },
+        complaint2: { to: "service@example.com", subject: "Complaint Email 2", body: "Dear Team, I am reaching out to report a problem regarding my recent order. Unfortunately, the product delivered was not as expected and I kindly request immediate assistance."}
+      };
+
+
+
+      function goBack() { window.history.back(); }
+
+      function updateSampleEmail() {
+        currentEmail = document.getElementById("email-select").value;
+        const email = emailTemplate[currentEmail];
+        document.getElementById("email-to").innerHTML = `<strong>To:</strong> ${email.to}`;
+        document.getElementById("email-subject").innerHTML = `<strong>Subject:</strong> ${email.subject}`;
+        document.getElementById("email-body").innerText = email.body;
+        document.getElementById("to").value = email.to;
+        document.getElementById("subject").value = email.subject;
+        document.getElementById("body").value = "";
+        timeRemaining = 7 * 60;
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById("feedback").innerText = "Keep typing!";
+        updateTimerDisplay();
+      }
+
+      function startTimer() {
+        timerInterval = setInterval(() => {
+          timeRemaining--;
+          if (timeRemaining <= 0) { clearInterval(timerInterval); submitEmail(); }
+          updateTimerDisplay();
+        }, 1000);
+      }
+
+      function updateTimerDisplay() {
+        let minutes = Math.floor(timeRemaining / 60);
+        let seconds = timeRemaining % 60; if (seconds < 10) seconds = '0' + seconds;
+        document.getElementById("timer").innerText = `${minutes}:${seconds}`;
+        const result = calculateAccuracy();
+        document.getElementById("progress").innerText = result.progress + "%";
+        document.getElementById("marks").innerText = result.marks + "/5";
+      }
+
+      function calculateAccuracy() {
+        const sampleText = emailTemplate[currentEmail].body;
+        const userText = document.getElementById("body").value;
+        let correctChars = 0;
+        for (let i = 0; i < Math.min(sampleText.length, userText.length); i++) { if (sampleText[i] === userText[i]) correctChars++; }
+        const accuracy = (correctChars / sampleText.length) * 100;
+        const marks = Math.round(Math.min(5, accuracy / 20));
+        const progress = Math.round((userText.length / sampleText.length) * 100);
+        return { marks, progress };
+      }
+
+      function submitEmail() {
+        clearInterval(timerInterval);
+        const result = calculateAccuracy();
+        document.getElementById("feedback").innerText = "Time's up! Check your result.";
+
+        // Show overlay and dialog
+        document.getElementById("dialogOverlay").style.display = "block";
+        const dialog = document.getElementById("resultDialog");
+        dialog.style.display = "block";
+
+        // Time used calculation
+        const totalTime = 7 * 60;
+        const timeUsed = totalTime - timeRemaining;
+        const minutes = Math.floor(timeUsed / 60);
+        const seconds = timeUsed % 60;
+        const formattedSeconds = seconds < 10 ? '0' + seconds : seconds;
+
+        document.getElementById("resultTime").innerText = "Time Taken: " + minutes + ":" + formattedSeconds;
+        document.getElementById("resultProgress").innerText = "Progress: " + result.progress + "%";
+        document.getElementById("resultMarks").innerText = "Your Marks: " + result.marks + "/5";
+      }
+
+      function retryTest() {
+        document.getElementById("resultDialog").style.display = "none";
+        document.getElementById("dialogOverlay").style.display = "none";
+        updateSampleEmail();
+      }
+
+
+
+      document.getElementById("body").addEventListener("input", function () { if (!timerInterval) startTimer(); });
+
+      // function retryTest() { document.getElementById("resultDialog").style.display = "none"; updateSampleEmail(); }
+
+      window.onload = updateSampleEmail;
+    </script>
+</body>
+
+</html>

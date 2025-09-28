@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | Typist Guide</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="ty.png" type="image/png" />
+  <script>
+    // Block back navigation
+    history.pushState(null, "", location.href);
+    window.onpopstate = function () {
+      history.pushState(null, "", location.href);
+    };
+
+    // Show success or failure message
+    window.onload = function () {
+      const query = new URLSearchParams(window.location.search);
+      if (query.get("success") === "true") {
+        alert("Signup successful!");
+        history.replaceState({}, document.title, window.location.pathname);
+      } else if (query.get("success") === "exists") {
+        alert("Username or Email already exists!");
+      }
+    };
+
+    function validateForm() {
+      const pass = document.getElementById("password").value;
+      const confirm = document.getElementById("confirm").value;
+      if (pass !== confirm) {
+        alert("Passwords do not match.");
+        return false;
+      }
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <div class="login-container">
+    <form class="login-form" method="POST" action="signup.jsp" enctype="multipart/form-data" onsubmit="return validateForm()">
+      <h2>Sign Up</h2>
+
+      <div class="input-group">
+        <label for="username">Username:</label>
+        <input type="text" name="username" required />
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email:</label>
+        <input type="email" name="email" required />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password:</label>
+        <input type="password" name="password" id="password" required />
+      </div>
+
+      <div class="input-group">
+        <label for="confirm">Confirm Password:</label>
+        <input type="password" name="confirm" id="confirm" required />
+      </div>
+
+      <div class="input-group">
+        <label for="photo">Profile Photo:</label>
+        <input type="file" name="photo" accept="image/*" required />
+      </div>
+
+      <button type="submit" class="login-btn">Sign Up</button>
+      <div class="signup-link">
+        <p>Already have an account? <a href="login.jsp">Login</a></p>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="ty.png" type="image/png"> <!-- Favicon -->
+  <title>Speed Passage Typing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      /* background: linear-gradient(to right, #ff7e5f, #feb47b); */
+      background: linear-gradient(270deg, #000000);
+      background-size: 800% 800%;
+      animation: gradientBG 15s ease infinite;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    @keyframes gradientBG {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.164);
+      backdrop-filter: blur(15px);
+      padding: 2rem;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 40px rgba(255, 252, 252, 0.174);
+      width: 90%;
+      max-width: 950px;
+      text-align: center;
+      color: #fcfcfc;
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+      font-weight: 600;
+      font-size: 2rem;
+      color: #ffffff;
+    }
+
+    .passage {
+      margin: 1.5rem 0;
+      text-align: left;
+      font-size: 1.1rem;
+      color: #ffffff;
+      /* changed passage text color */
+      line-height: 1.6;
+    }
+
+    .passage span {
+      transition: all 0.3s ease;
+    }
+
+    .passage span:hover {
+      background: rgb(107, 106, 106);
+      border-radius: 5px;
+      padding: 2px 4px;
+      color: #fff;
+      text-shadow: 0 0 8px #fff;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 0.75rem;
+      margin-bottom: 1rem;
+      resize: none;
+      outline: none;
+      background: rgba(255, 255, 255, 0.199);
+      color: #fff;
+    }
+
+    textarea::placeholder {
+      color: #ddd;
+    }
+
+    button {
+      background: linear-gradient(90deg, #ff7e5f, #feb47b);
+      color: white;
+      padding: 0.8rem 2.2rem;
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 0.7rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #feb47b, #ff7e5f);
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+    }
+
+    .stats {
+      margin-top: 1rem;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    #timerDisplay {
+      font-weight: bold;
+      margin-top: 1rem;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .progress-container {
+      width: 100%;
+      background-color: rgba(236, 232, 232, 0.244);
+      height: 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(to right, #ff7e5f, #feb47b);
+      transition: width 1s linear;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      background: rgba(240, 235, 235, 0.95);
+      margin: 15% auto;
+      padding: 2rem;
+      width: 320px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-content h2 {
+      margin-bottom: 1rem;
+      color: #000000;
+    }
+
+    .modal-content p {
+      font-size: 1rem;
+      margin: 8px 0;
+      color: #000000;
+    }
+
+    .modal-content button {
+      background: #6a82fb;
+      margin-top: 1rem;
+    }
+
+    .modal-content button:hover {
+      background: #fc5c7d;
+    }
+
+    /* this css is used only the back page button */
+
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background-color: rgba(253, 253, 253, 0.85);
+      color: #0c0f11;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 10px 16px;
+      border-radius: 30px;
+      box-shadow: 0 4px 10px rgba(12, 12, 12, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .back-button:hover {
+      background-color: #070202;
+      color: rgb(255, 255, 255);
+      transform: scale(1.05);
+    }
+
+    .nocopy {
+      user-select: none;
+      /* text select disable */
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>⚡ Typing Speed Practice</h1>
+    <p class="stats">WPM: <span id="wpm">0</span> | Accuracy: <span id="accuracy">0</span>%</p>
+    <!-- WPM and Accuracy Display -->
+    <p id="timerDisplay">Time Left: 07:00</p>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="passage nocopy" id="passage"></div>
+    <textarea id="input" rows="6" placeholder="Start typing here..."></textarea>
+    <button id="submitButton">Submit</button>
+  </div>
+
+  <div class="modal" id="resultModal">
+    <div class="modal-content">
+      <h2>Results</h2>
+      <p>WPM: <span id="finalWpm">0</span></p>
+      <p>Accuracy: <span id="finalAccuracy">100</span>%</p>
+      <p>Time Taken: <span id="finalTime">0:00</span></p>
+      <button onclick="window.location.reload()">Retry</button>
+    </div>
+
+  </div>
+
+  <div class="back-button" onclick="goBack()">&#8592; Back</div>
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+
+  <script>
+    const passages = [
+      "The Indian Constitution came into effect on 26th January 1950. This day is celebrated as Republic Day every year in India. The constitution is the supreme law of the land and lays down the framework which defines the political principles, establishes the structure, procedures, powers and duties of government institutions and sets out fundamental rights, directive principles and the duties of citizens.",
+      "The Election Commission of India is an autonomous constitutional authority responsible for administering election processes in India. The body administers elections to the Lok Sabha, Rajya Sabha, and State Legislative Assemblies, as well as the offices of the President and Vice-President in the country.",
+      "The Right to Education Act, 2009, mandates free and compulsory education for all children aged 6 to 14 years in India. This law ensures that every child has access to quality elementary education and lays emphasis on child-centric and activity-based learning.",
+      "The Preamble to the Constitution of India declares the nation to be a Sovereign, Socialist, Secular, Democratic Republic and aims to secure to all its citizens Justice, Liberty, Equality, and Fraternity.",
+      "The Parliament of India consists of the President and two Houses: the Rajya Sabha (Council of States) and the Lok Sabha (House of the People). It is the supreme legislative body of the country and performs functions like making laws, controlling finances, and discussing national issues.",
+      "The Supreme Court of India is the highest judicial court and the final court of appeal under the Constitution of India. It safeguards the fundamental rights of citizens and settles disputes between the Union and the states.",
+      "The Directive Principles of State Policy are guidelines or principles given to the federal institutes governing the state of India. These principles aim to create social and economic conditions under which citizens can lead a good life.",
+      "The Fundamental Duties are a set of moral obligations laid down in the Indian Constitution for all citizens. They promote a sense of discipline and commitment towards the nation, urging citizens to uphold and protect the sovereignty, unity, and integrity of India.",
+      "The Indian National Flag symbolizes the hopes and aspirations of the people of India. The three colors represent courage, peace, and growth, while the Ashoka Chakra in the center stands for progress and righteousness.",
+      "The Prime Minister is the head of the government in India and leads the executive branch. As the leader of the majority party in the Lok Sabha, the Prime Minister plays a crucial role in framing policies and representing the nation globally.",
+      "The Indian Army is the land-based branch of the Indian Armed Forces. It is responsible for maintaining peace and security within the country's borders and protecting it from external threats.",
+      "The role of media in a democracy is crucial. It acts as a bridge between the government and the people and helps in shaping public opinion. A free and responsible press is the cornerstone of any democratic society.",
+      "Digital India is a flagship program launched by the Government of India to transform India into a digitally empowered society and knowledge economy. It aims to provide digital infrastructure, digital literacy, and governance and services on demand.",
+      "The Right to Information Act, 2005 empowers Indian citizens to seek any accessible information from a public authority and makes the government more transparent and accountable.",
+      "The Indian space program, led by ISRO, has made significant achievements including the Mars Orbiter Mission and Chandrayaan missions. These programs showcase India's growing expertise in space science and technology.",
+      "The Panchayati Raj system in India is a three-tier structure of local self-government in rural areas. It empowers the local population to take decisions for their own development.",
+      "The National Education Policy 2020 aims to transform the Indian education system by focusing on holistic, flexible, multidisciplinary education suited to 21st-century needs.",
+      "Clean India Mission or Swachh Bharat Abhiyan is a national campaign initiated by the Government of India to eliminate open defecation and improve solid waste management.",
+      "The Goods and Services Tax (GST) is an indirect tax that replaced many indirect taxes in India. It aims to create a single, unified market and improve tax compliance.",
+      "The Indian judiciary is independent and impartial. It ensures that laws are upheld and justice is delivered fairly and without prejudice. It is one of the pillars of Indian democracy."
+    ];
+
+    const inputBox = document.getElementById('input');
+    const passageEl = document.getElementById('passage');
+    const wpmEl = document.getElementById('wpm');
+    const accuracyEl = document.getElementById('accuracy');
+    const timerEl = document.getElementById('timerDisplay');
+    const progressBar = document.getElementById('progressBar');
+    const modal = document.getElementById('resultModal');
+    const finalWpm = document.getElementById('finalWpm');
+    const finalAccuracy = document.getElementById('finalAccuracy');
+    const submitButton = document.getElementById('submitButton');
+
+    let currentWords = [];
+    let startTime = null;
+    let timerInterval = null;
+    let countdown = 420;
+
+    function setNewPassage() {
+      const randomPassage = passages[Math.floor(Math.random() * passages.length)];
+      passageEl.innerHTML = randomPassage
+        .split(' ')
+        .map(word => `<span class="word">${word}</span>`)
+        .join(' ');
+      currentWords = Array.from(document.querySelectorAll('.word'));
+
+      // 👇 naya passage load hote hi color reset ho jaye
+      currentWords.forEach(wordEl => {
+        wordEl.style.color = '';
+      });
+    }
+
+
+    inputBox.addEventListener('input', (e) => {
+      if (!startTime) {
+        startTime = new Date();
+        timerInterval = setInterval(updateTimer, 1000);
+      }
+
+      const raw = inputBox.value;
+      const typedWords = raw.split(/\s+/).filter(w => w.length > 0);
+
+      let correctCount = 0;
+
+      currentWords.forEach((wordEl, i) => {
+        const expected = wordEl.textContent;
+        const typed = typedWords[i] || '';
+
+        // 👇 word "finished" kab maana jaye:
+        const isLastWord = (i === currentWords.length - 1);
+        const finished =
+          (i < typedWords.length - 1) ||
+          (i === typedWords.length - 1 && raw.endsWith(' ')) || (isLastWord && i === typedWords.length - 1);
+
+        if (!finished) {
+          wordEl.style.color = '';
+        } else {
+          if (typed === expected) {
+            wordEl.style.color = 'green';
+            correctCount++;
+          } else {
+            wordEl.style.color = 'red';
+          }
+        }
+      });
+
+
+      const elapsedMin = (new Date() - startTime) / 60000;
+      const wpm = Math.round((typedWords.length / elapsedMin) || 0);
+
+      let accuracy = 0; // default
+      if (typedWords.length > 0) {
+        accuracy = Math.round((correctCount / typedWords.length) * 100);
+      }
+      wpmEl.textContent = wpm;
+      accuracyEl.textContent = accuracy;
+
+    });
+
+    inputBox.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace') {
+        e.preventDefault();
+      }
+    });
+
+    function updateTimer() {
+      countdown--;
+      const min = String(Math.floor(countdown / 60)).padStart(2, '0');
+      const sec = String(countdown % 60).padStart(2, '0');
+      timerEl.textContent = `Time Left: ${min}:${sec}`;
+      const percent = (countdown / 420) * 100;
+      progressBar.style.width = percent + "%";
+
+      if (countdown <= 0) {
+        clearInterval(timerInterval);
+        submitResults();
+      }
+    }
+
+    function submitResults() {
+      clearInterval(timerInterval);
+      finalWpm.textContent = wpmEl.textContent;
+      finalAccuracy.textContent = accuracyEl.textContent;
+
+
+      const elapsedSec = Math.floor((new Date() - startTime) / 1000);
+      const min = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+      const sec = String(elapsedSec % 60).padStart(2, '0');
+      document.getElementById("finalTime").textContent = `${min}:${sec}`;
+
+      modal.style.display = 'block';
+    }
+
+
+    submitButton.onclick = () => {
+      submitResults();
+      setTimeout(() => {
+        setNewPassage();
+        inputBox.value = '';
+        currentWords.forEach(word => word.style.color = '#444');
+        countdown = 420;
+        startTime = null;
+        timerEl.textContent = 'Time Left: 07:00';
+        progressBar.style.width = '100%';
+        modal.style.display = 'none';
+      }, 100000000000000);
+    };
+
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
+
+
+    setNewPassage();
+  </script>
+
+</body>
+
+</html>

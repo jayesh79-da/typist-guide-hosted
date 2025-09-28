@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Choose Typing Mode</title>
+  <link rel="icon" href="ty.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #071033;
+      --card: rgba(255, 255, 255, 0.06);
+      --accent: linear-gradient(90deg, #7c3aed, #06b6d4);
+      --glass: rgba(255, 255, 255, 0.04);
+      --text: #e6eef8;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1000px 500px at 10% 10%, rgba(7, 16, 51, 0.6), transparent),
+        radial-gradient(800px 450px at 90% 90%, rgba(12, 27, 64, 0.55), transparent),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 920px;
+      max-width: 96vw;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border-radius: 20px;
+      padding: 36px 42px;
+      box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+      text-align: center;
+      backdrop-filter: blur(8px) saturate(120%);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.4px
+    }
+
+    p.lead {
+      margin: 0 0 22px;
+      color: rgba(230, 238, 248, 0.75)
+    }
+
+    .options {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: stretch;
+      margin: 18px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .option {
+      flex: 0 0 260px;
+      min-width: 200px;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 22px 18px;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .option:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6)
+    }
+
+    .option .ico {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: conic-gradient(from 180deg at 50% 50%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px
+    }
+
+    .option .title {
+      font-weight: 700;
+      font-size: 18px
+    }
+
+    .option .desc {
+      font-size: 13px;
+      color: rgba(230, 238, 248, 0.7)
+    }
+
+    .option.active {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.12), rgba(6, 182, 212, 0.06));
+      border: 1px solid rgba(124, 58, 237, 0.55);
+      box-shadow: 0 12px 32px rgba(12, 27, 64, 0.6), 0 0 0 6px rgba(124, 58, 237, 0.06);
+      transform: translateY(-8px) scale(1.03);
+    }
+
+    .cta {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .go {
+      background: var(--accent);
+      border: none;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(12, 27, 64, 0.55);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .go:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 36px rgba(12, 27, 64, 0.6)
+    }
+
+    .go:active {
+      transform: translateY(1px) scale(0.98)
+    }
+
+    @media (max-width:720px) {
+      .options {
+        gap: 12px
+      }
+
+      .option {
+        flex: 1 1 48%
+      }
+    }
+
+    @media (max-width:420px) {
+      .option {
+        flex-basis: 100%
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card" role="main">
+    <h1>Typing mode — choose starting WPM</h1>
+    <p class="lead">Select a speed to begin.</p>
+
+    <div class="options" role="list">
+      <div class="option" data-wpm="30" role="button" tabindex="0">
+        <div class="ico">30</div>
+        <div class="title">Starts with 30 <small>(WPM)</small></div>
+        <div class="desc">Slow and steady — practice focus on accuracy.</div>
+      </div>
+
+      <div class="option" data-wpm="40" role="button" tabindex="0">
+        <div class="ico">40</div>
+        <div class="title">Starts with 40 <small>(WPM)</small></div>
+        <div class="desc">Balanced pace — good for intermediate typists.</div>
+      </div>
+
+      <div class="option" data-wpm="50" role="button" tabindex="0">
+        <div class="ico">50</div>
+        <div class="title">Starts with 50 <small>(WPM)</small></div>
+        <div class="desc">Faster mode — challenge yourself and speed up.</div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <button class="go" id="startBtn">Start</button>
+    </div>
+  </div>
+
+  <script>
+    const options = document.querySelectorAll('.option');
+    const startBtn = document.getElementById('startBtn');
+    let selected = null;
+
+    // Function to set active option
+    function setActive(el) {
+      options.forEach(o => o.classList.remove('active'));
+      if (!el) {
+        selected = null;
+        return;
+      }
+      el.classList.add('active');
+      selected = el.dataset.wpm;
+    }
+
+    // Add click and keyboard events to options
+    options.forEach(opt => {
+      opt.addEventListener('click', () => setActive(opt));
+      opt.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') setActive(opt);
+      });
+    });
+
+    // Start button logic
+    startBtn.addEventListener('click', () => {
+      if (!selected) {
+        alert('Please select an option first.');
+        return;
+      }
+
+      // Redirect to the corresponding dashboard page based on selected WPM
+      if (selected === '30') {
+        window.location.href = '30dashboard.html';
+      } else if (selected === '40') {
+        window.location.href = '40dashboard.html';
+      } else if (selected === '50') {
+        window.location.href = '50dashboard.html';
+      }
+    });
+  </script>
+
+</body>
+
+</html>

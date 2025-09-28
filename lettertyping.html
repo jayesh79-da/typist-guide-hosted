@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Letter Typing Practice</title>
+  <link rel="icon" href="ty.png" type="image/png">
+  <style>
+    /* Reset and base font */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Georgia', serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f4f6f8;
+    }
+
+    .container {
+      display: flex;
+      width: 100%;
+      height: 100vh;
+      max-width: 1200px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .left-panel,
+    .right-panel {
+      width: 50%;
+      height: 100vh;
+      padding: 30px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow-y: auto;
+      background-color: #fff;
+    }
+
+    .left-panel h2,
+    .right-panel h2 {
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: 1.8em;
+      color: #333;
+    }
+
+    #text-to-type {
+      user-select: none;
+      white-space: pre-wrap;
+      font-size: 1.2em;
+      line-height: 1.6;
+      padding: 20px;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      background: #f9f9f9;
+      min-height: 90vh;
+      font-family: 'Georgia', serif;
+      color: #222;
+    }
+
+    #typing-area {
+      font-family: 'Georgia', serif;
+      font-size: 1.2em;
+      line-height: 1.8;
+      padding: 18px 20px;
+      height: 80vh;
+      border: 1.5px solid #aaa;
+      border-radius: 8px;
+      resize: none;
+      color: #333;
+      background-color: #fff;
+      /* ❌ ye hata de */
+      /* text-indent: 30px; */
+      outline-offset: 3px;
+      outline-color: #007bff;
+    }
+
+
+    #submit {
+      margin: 20px auto 0 auto;
+      /* 🔹 auto margin se horizontally center */
+      display: block;
+      /* 🔹 block banaya taki center align ho */
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      border: none;
+      border-radius: 20px;
+      width: 160px;
+      /* 🔹 medium fixed width */
+      padding: 10px 0;
+      font-size: 1.1em;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 12px rgba(37, 117, 252, 0.3);
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+
+
+    #submit:hover {
+      background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+      box-shadow: 0 12px 20px rgba(106, 17, 203, 0.6);
+      transform: translateY(-3px);
+    }
+
+    .letter-switch {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .letter-switch label,
+    .letter-switch select {
+      font-size: 1em;
+      color: #444;
+      font-weight: 600;
+    }
+
+    #timer {
+      margin-top: 20px;
+      font-weight: 700;
+      font-size: 1.1em;
+      color: #0056b3;
+      user-select: none;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background-color: rgba(0, 0, 0, 0.65);
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 35px 40px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-content h2 {
+      margin-bottom: 20px;
+      font-size: 2em;
+      color: #222;
+      font-weight: 700;
+    }
+
+    .modal-content p {
+      font-size: 1.4em;
+      color: #007bff;
+      margin-bottom: 30px;
+      font-weight: 600;
+    }
+
+    .modal-content button {
+      padding: 12px 40px;
+      font-size: 1.1em;
+      font-weight: 600;
+      background: #007bff;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .modal-content button:hover {
+      background: #0056b3;
+    }
+
+    /* this css is used only the back page button */
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background-color: rgba(255, 255, 255, 0.85);
+      color: #0c0f11;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 10px 16px;
+      border-radius: 30px;
+      box-shadow: 0 4px 10px rgba(12, 12, 12, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .back-button:hover {
+      background-color: #070202;
+      color: white;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="left-panel">
+      <!-- Select Letter ko yaha shift kar diya -->
+      <div class="letter-switch">
+        <label for="letter">Select Letter:</label>
+        <select id="letter"></select>
+      </div>
+
+      <h2>Letter to Type:</h2>
+      <div id="text-to-type"></div>
+    </div>
+
+    <div class="right-panel">
+      <!-- Timer ko yaha shift kar diya -->
+      <div id="timer">Time Left: 30:00</div>
+
+      <h2>Your Typing:</h2>
+      <textarea id="typing-area" placeholder="Start typing the letter here..."></textarea>
+      <p id="feedback"></p>
+      <button id="submit">Submit</button>
+    </div>
+  </div>
+
+
+  <div id="resultModal" class="modal">
+    <div class="modal-content">
+      <h2>Results</h2>
+      <p>Marks: <span id="finalMarks"></span></p>
+      <!-- Close ko replace karke Retry -->
+      <button id="retryBtn">Retry</button>
+    </div>
+  </div>
+
+
+  <div class="back-button" onclick="goBack()">&#8592; Back</div>
+  <!-- this is script of go to back Page -->
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+
+  <script>
+    const letters = [
+      // --- 1 ---
+      "Formal Letter 1\n\nSubject: Leave Application for Personal Work\n\nRespected Principal,\n\nI am writing to formally request leave of absence from 5th to 7th September 2025, as I have unavoidable personal commitments requiring my immediate attention. I assure you that all pending assignments will be completed on priority, and I will catch up with any missed lessons promptly after my return. I kindly request your permission to approve this leave and assure you of my continued sincerity and dedication towards my studies.\n\nYours sincerely,\n[Your Name]",
+
+      "Informal Letter 2\n\nDear Rohan,\n\nI wanted to inform you that I will be taking a few days off from college due to important personal work that requires my complete attention and presence. During this time, I hope all activities and tasks at college continue smoothly without any disruption. Once I return, I will make sure to catch up with everything and look forward to connecting and resuming my studies with full focus and enthusiasm.\n\nYour friend,\n[Your Name]",
+
+      // --- 2 ---
+      "Formal Letter 3\n\nSubject: Request for Extended Library Access\n\nRespected Librarian,\n\nI am a student of Class 12, currently preparing for my upcoming board examinations, and I find the existing library hours insufficient to complete my studies with proper focus. Therefore, I kindly request you to consider extending the library access hours until 6 PM for the next two weeks. This extended time will help me make effective use of resources and improve my academic preparation and performance significantly.\n\nSincerely,\n[Your Name]",
+
+      "Informal Letter 4\n\nDear Meera,\n\nI recently made a request to the librarian, asking for an extension of library hours over the next couple of weeks so that I can dedicate sufficient time for my exam preparation in a quiet study environment. I am sincerely hoping that the request gets approved, as the extra study hours would really help me cover all subjects thoroughly. By the way, how is your exam preparation coming along on your side?\n\nYours,\n[Your Name]",
+
+      // --- 3 ---
+      "Formal Letter 5\n\nSubject: Application for Internship Opportunity\n\nRespected Sir/Madam,\n\nI am a student pursuing BBA and wish to apply for an internship at your esteemed organization. I possess fundamental knowledge of business operations and proficiency in MS Office. I assure you that I will contribute sincerely and utilize this opportunity to learn and gain practical experience.\n\nThanking you in advance.\n\nSincerely,\n[Your Name]",
+
+      "Informal Letter 6\n\nHey Karan,\n\nI have just applied for an internship at a local company, and I am really excited about this opportunity as it will allow me to gain practical experience and develop valuable new skills that will be useful for my future career. I am eagerly hoping for a positive response from them. Wish me good luck! Let’s definitely catch up this weekend and talk about our upcoming plans and ideas in detail.\n\nCheers,\n[Your Name]",
+
+      // --- 4 ---
+      "Formal Letter 7\n\nSubject: Complaint Regarding Laboratory Equipment\n\nRespected Lab In-charge,\n\nI would like to bring to your attention that several pieces of equipment in our science laboratory are non-functional, which is hindering practical sessions. I kindly request you to take necessary action to repair or replace them at the earliest. Your prompt attention to this matter will be highly appreciated.\n\nSincerely,\n[Your Name]",
+
+      "Informal Letter 8\n\nDear Priya,\n\nSome of the lab equipment we regularly use is unfortunately not working properly these days, and it is creating quite a lot of difficulty in completing our assigned experiments on time. This issue is slowing down our progress and making it harder to practice important concepts effectively. Hopefully, the technical staff will repair the equipment soon so that we can continue with our work smoothly. Anyway, I will see you in class tomorrow!\n\nYour friend,\n[Your Name]",
+
+      // --- 5 ---
+      "Formal Letter 9\n\nSubject: Request for Extra Mathematics Classes\n\nRespected Sir,\n\nMany students, including myself, are finding certain topics in Mathematics challenging. I kindly request you to conduct extra classes after school hours to help us understand these topics better. Your guidance and support will significantly enhance our learning and performance.\n\nSincerely,\n[Your Name]",
+
+      "Informal Letter 10\n\nHey Sameer,\n\nWe asked our maths teacher for extra classes because some topics are difficult. I think it will help us score better. Are you joining?\n\nYours,\n[Your Name]",
+
+      // --- 6 ---
+      "Formal Letter 11\n\nSubject: Application for Sports Team Participation\n\nRespected Coach,\n\nI am writing to apply for selection in the school football team. I have prior experience in inter-school competitions and assure you of my full dedication to practice sessions and matches. I hope to contribute positively to the team’s performance this season.\n\nSincerely,\n[Your Name]",
+
+      "Informal Letter 12\n\nDear Neha,\n\nI applied for the school football team today. Can’t wait to practice and play in the matches. Hope we win this year!\n\nYours,\n[Your Name]",
+
+      // --- 7 ---
+      "Formal Letter 13\n\nSubject: Request for Scholarship Information\n\nRespected Sir/Madam,\n\nI am interested in applying for scholarships to support my higher studies. Kindly provide detailed information regarding eligibility criteria, application process, and deadlines. Your guidance will help me plan my applications effectively.\n\nThanking you in advance.\n\nSincerely,\n[Your Name]",
+
+      "Informal Letter 14\n\nHey Vivek,\n\nI just inquired about scholarships for next year. Got all the details and I’m planning to apply soon. Fingers crossed!\n\nYour friend,\n[Your Name]",
+
+      // --- 8 ---
+      "Formal Letter 15\n\nSubject: Complaint About Cafeteria Hygiene\n\nRespected Cafeteria In-charge,\n\nI would like to bring to your attention that the hygiene in the school cafeteria has deteriorated recently. Kindly ensure cleanliness and proper food handling practices to maintain health standards. Prompt action will be highly appreciated.\n\nSincerely,\n[Your Name]",
+
+      "Informal Letter 16\n\nDear Anjali,\n\nThe cafeteria cleanliness has worsened lately. Hopefully, they fix it soon. Until then, maybe we should carry our own snacks!\n\nYours,\n[Your Name]",
+
+      // --- 9 ---
+      "Formal Letter 17\n\nSubject: Request for Guidance on Project Work\n\nRespected Sir,\n\nI am currently working on my social science project and would require your guidance regarding resources, methodology, and structure. I kindly request you to provide a suitable time for a meeting to discuss the same. Your assistance will be immensely helpful.\n\nThanking you.\n\nSincerely,\n[Your Name]",
+
+      "Informal Letter 18\n\nHey Rahul,\n\nI’m struggling a bit with my project and will meet the teacher for guidance. Hopefully, it helps me complete it efficiently. How’s your project going?\n\nYours,\n[Your Name]",
+
+      // --- 10 ---
+      "Formal Letter 19\n\nSubject: Request for Participation in Debate Competition\n\nRespected Sir/Madam,\n\nI wish to participate in the upcoming inter-school debate competition. I kindly request your permission and guidance regarding preparation, schedule, and any requirements for participation. I assure you of my sincere efforts to represent our school positively.\n\nSincerely,\n[Your Name]",
+
+      "Informal Letter 20\n\nDear Aditi,\n\nI’m joining the school debate competition. I’m nervous but excited! We should practice together sometime before the event.\n\nYour friend,\n[Your Name]",
+      `Formal Letter 21\n\nSubject: Request for Career Counseling Session\n\nRespected Career Counselor,\n\nI am a student of Class 12, currently preparing for my board examinations. I am feeling a bit overwhelmed with the options for higher education and career paths. I would like to request a one-on-one career counseling session to discuss my interests, aptitude, and suitable career options. Your expert guidance will greatly help me in making informed decisions and planning my future efficiently.\n\nI sincerely hope you can schedule a convenient time for this session.\n\nThanking you in advance.\n\nSincerely,\n[Your Name]`,
+      `Informal Letter 22\n\nHey Mohit,\n\nI finally booked a session with the career counselor to discuss my future plans. I’m hoping it will give me some clarity about which courses or colleges to target. Can’t wait to share what I learn with you. Maybe we can plan together for our next steps!\n\nCatch you later,\n[Your Name]`,
+      `Formal Letter 23\n\nSubject: Application for Volunteer Work in Community Service\n\nRespected Sir/Madam,\n\nI am writing to express my interest in volunteering for the upcoming community service project organized by the school. I am eager to contribute my time and energy to assist in social welfare activities and help make the event successful. I assure you of my sincere participation and commitment throughout the project.\n\nKindly consider my application and inform me about the necessary procedures to be followed.\n\nThanking you in advance.\n\nSincerely,\n[Your Name]`,
+      `Informal Letter 24\n\nDear Shreya,\n\nI signed up for volunteering in the school’s community service project this weekend. It sounds exciting and a good way to give back to society. I hope you can join too—it’ll be fun working together while helping others!\n\nBest,\n[Your Name]`,
+      `Formal Letter 25\n\nSubject: Request for School Transport Facility\n\nRespected Principal,\n\nI am a student of Class 11 and my residence is located quite far from the school. Daily commuting has become challenging due to limited public transport options. I kindly request you to consider providing school bus facility or any alternative transport arrangement for students residing in my area. This support will ensure timely attendance and active participation in all academic and co-curricular activities.\n\nI shall be grateful for your positive consideration.\n\nSincerely,\n[Your Name]`,
+      `Informal Letter 26\n\nHey Nikhil,\n\nI applied for school transport today because walking or waiting for buses is taking a lot of time. Fingers crossed they approve it soon. Will save so much energy and give us extra time for studies or sports!\n\nCheers,\n[Your Name]`,
+      `Formal Letter 27\n\nSubject: Complaint Regarding Inconsistent Water Supply\n\nRespected Warden,\n\nI am writing to bring to your notice that the water supply in the hostel has been inconsistent over the past week. This has caused inconvenience to students, particularly during early morning and late evening hours. I kindly request you to take necessary measures to ensure regular and uninterrupted water supply. Your prompt action will be highly appreciated by all hostel residents.\n\nThanking you for your attention.\n\nSincerely,\n[Your Name]`,
+      `Informal Letter 28\n\nDear Pooja,\n\nThe water supply in our hostel is really inconsistent these days. It’s getting difficult to manage morning routines. Hopefully, the management fixes it soon. Carry a bottle just in case when you come to the hostel!\n\nTake care,\n[Your Name]`,
+      `Formal Letter 29\n\nSubject: Application for Participation in Science Fair\n\nRespected Sir/Madam,\n\nI am writing to express my interest in participating in the upcoming science fair organized by our school. I have prepared a project on renewable energy sources and would like to present it for evaluation. I would be grateful if you could provide guidance regarding registration, submission deadlines, and any specific requirements for exhibits.\n\nLooking forward to your kind response.\n\nSincerely,\n[Your Name]`,
+      `Informal Letter 30\n\nHi Tanya,\n\nI’ve registered for the school science fair this year with my project on renewable energy. Super excited to showcase it. Hope you’re participating too! We can discuss ideas and preparations together.\n\nYours,\n[Your Name]`
+    ];
+
+
+
+    // // 30 sample formal and informal letters (you can add more)
+    // for (let i = 1; i <= 30; i++) {
+    //   letters.push(
+    //     `Formal Letter ${i}\n\nSubject: Official Notice\n\nDear [Recipient],\n\nI am writing to formally inform you about an important matter. Please consider this letter as an official communication.\n\nSincerely,\n[Your Name]`
+    //   );
+    //   letters.push(
+    //     `Informal Letter ${i}\n\nHey [Friend's Name],\n\nHope you're doing well! Just wanted to catch up and share some news. Let's meet soon!\n\nTake care,\n[Your Name]`
+    //   );
+    // }
+
+    const textToType = document.getElementById("text-to-type");
+    const typingArea = document.getElementById("typing-area");
+    const letterDropdown = document.getElementById("letter");
+    const resultModal = document.getElementById("resultModal");
+    const finalMarks = document.getElementById("finalMarks");
+    const submitButton = document.getElementById("submit");
+    const timerDisplay = document.getElementById("timer");
+    const retryBtn = document.getElementById("retryBtn");
+
+    let timer;
+    let timeLeft = 1800; // 30 minutes in seconds
+    let hasSubmitted = false;
+
+    // Populate dropdown with 30 letters
+    for (let i = 0; i < 30; i++) {
+      let option = document.createElement("option");
+      option.value = i;
+      option.textContent = `Letter ${i + 1} (${i % 2 === 0 ? 'Formal' : 'Informal'})`;
+      letterDropdown.appendChild(option);
+    }
+
+    function loadLetter(index) {
+      textToType.innerText = letters[index];
+      typingArea.value = "";
+      hasSubmitted = false;
+      resetTimer();
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timeLeft = 1800;
+      updateTimerDisplay();
+      timer = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0 && !hasSubmitted) {
+          clearInterval(timer);
+          showResults();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      let minutes = Math.floor(timeLeft / 60);
+      let seconds = timeLeft % 60;
+      timerDisplay.innerText = `Time Left: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+    }
+
+    letterDropdown.addEventListener("change", function () {
+      loadLetter(parseInt(this.value));
+    });
+
+    submitButton.addEventListener("click", function () {
+      hasSubmitted = true;
+      showResults();
+    });
+
+    function showResults() {
+      clearInterval(timer);
+
+      let originalText = textToType.innerText;   // keep newlines as they are
+      let userInput = typingArea.value;
+
+      let correctChars = 0;
+      for (let i = 0; i < userInput.length; i++) {
+        if (userInput[i] === originalText[i]) {
+          correctChars++;
+        }
+      }
+
+      let totalTyped = userInput.length;
+      let marks = totalTyped > 0 ? Math.round((correctChars / totalTyped) * 100) : 0;
+
+      finalMarks.innerText = `${marks}%`;
+      resultModal.style.display = "flex";
+    }
+
+
+
+    // ✅ Retry button working
+    retryBtn.onclick = function () {
+      resultModal.style.display = "none";   // modal band karo
+      typingArea.value = "";                // textarea clear karo
+      loadLetter(letterDropdown.value);     // wahi letter firse load karo
+    };
+
+    function calculateAccuracy(originalText, userInput) {
+      let correctChars = 0;
+
+      for (let i = 0; i < userInput.length; i++) {
+        if (userInput[i] === originalText[i]) {
+          correctChars++;
+        }
+      }
+
+      let totalTyped = userInput.length;
+      let accuracy = totalTyped > 0 ? Math.round((correctChars / totalTyped) * 100) : 0;
+
+      return { accuracy, correctChars, totalTyped };
+    }
+
+
+    // Load first letter on page load
+    loadLetter(0);
+
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Basic Typing</title>
+  <link rel="icon" href="ty.png" type="image/png" />
+
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      background-image: url('12.jpg');
+      background-repeat: no-repeat;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 40px 50px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      width: 700px;
+      height: 900px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #2c3e50;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .sentence {
+      font-size: 24px;
+      color: #34495e;
+      font-weight: 500;
+      letter-spacing: 1px;
+      word-wrap: break-word;
+      margin-bottom: 30px;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .sentence span {
+      display: inline-block;
+      padding: 8px 12px;
+      margin: 4px;
+      font-size: 24px;
+      background-color: #ecf0f1;
+      color: #2c3e50;
+      border-radius: 8px;
+    }
+
+    .sentence span.highlight {
+      background-color: #3498db;
+      color: white;
+    }
+
+    .input-container {
+      margin-top: 30px;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      font-size: 18px;
+      border-radius: 8px;
+      border: 2px solid #3498db;
+      outline: none;
+      color: #34495e;
+      transition: all 0.3s ease;
+      margin-bottom: 20px;
+    }
+
+    input:focus {
+      border-color: #2980b9;
+      box-shadow: 0 0 10px rgba(41, 128, 185, 0.5);
+    }
+
+    .feedback {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #2ecc71;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out;
+    }
+
+    .feedback.show {
+      opacity: 1;
+    }
+
+    .completed {
+      color: #27ae60;
+    }
+
+    .error {
+      color: #e74c3c;
+    }
+
+    .timer {
+      font-size: 18px;
+      margin-top: 20px;
+      color: #2980b9;
+      font-weight: 600;
+    }
+
+    .keyboard {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .keyboard-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .keyboard span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background-color: #1e1e1e;
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 6px;
+      border: 2px solid #333;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .keyboard span.highlight {
+      background-color: #3498db;
+      color: white;
+      transform: scale(1.1);
+    }
+
+    .level-menu button {
+      background-color: #3498db;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 15px 20px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 200px;
+      text-transform: uppercase;
+    }
+
+    .level-menu button:hover {
+      background-color: #2980b9;
+      transform: scale(1.05);
+    }
+
+    .level-menu button:active {
+      background-color: #1f6f93;
+    }
+
+    .level-menu h3 {
+      font-size: 24px;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    .level-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-button {
+      background-color: #e74c3c;
+      color: white;
+      font-size: 18px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    .back-button:hover {
+      background-color: #c0392b;
+    }
+
+    /* Overlay for blur behind popup */
+    #overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(5px);
+      /* background blur */
+      background-color: rgba(0, 0, 0, 0.2);
+      /* thoda dark effect */
+      z-index: 999;
+      /* popup ke neeche */
+    }
+
+    /* Popup styling */
+    #popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #fff;
+      padding: 40px 50px;
+      border-radius: 16px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      /* overlay ke upar */
+      text-align: center;
+      width: 400px;
+      max-width: 90%;
+    }
+
+    /* .popup-content {
+      background-color: #fff;
+      margin: 15% auto;
+      padding: 20px 30px;
+      border-radius: 12px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    } */
+
+    .popup-content p {
+      font-size: 20px;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    .popup-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      /* space between buttons */
+      flex-wrap: wrap;
+      /* responsive */
+    }
+
+    .popup-buttons button {
+      background-color: #000000;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .popup-buttons button:hover {
+      background-color: #2980b9;
+    }
+
+    .menu-button {
+      background-color: #e74c3c;
+      color: rgb(255, 255, 255);
+      font-size: 18px;
+      font-weight: bold;
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      margin-top: 30px;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      /* center me */
+      transition: all 0.3s ease;
+    }
+
+    .menu-button:hover {
+      background-color: #c0392b;
+      transform: scale(1.05);
+    }
+
+
+    /* this css is used only the back page button */
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background-color: rgb(255, 255, 255);
+      color: #0c0f11;
+      font-weight: bold;
+      font-size: 16px;
+      padding: 10px 16px;
+      border-radius: 30px;
+      box-shadow: 0 4px 10px rgba(12, 12, 12, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    .back-button:hover {
+      background-color: #070202;
+      color: white;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>BASIC TYPING PRACTICE</h1>
+
+    <!-- Level Menu -->
+    <div class="level-menu" id="level-menu">
+      <h3>Select Level</h3>
+      <button onclick="startLevel(1)">Level 1</button>
+      <button onclick="startLevel(2)">Level 2</button>
+      <button onclick="startLevel(3)">Level 3</button>
+      <button onclick="startLevel(4)">Level 4</button>
+      <button onclick="startLevel(5)">Level 5</button>
+      <button onclick="startLevel(6)">Level 6</button>
+      <button onclick="startLevel(7)">Level 7</button>
+      <button onclick="startLevel(8)">Level 8</button>
+      <button onclick="startLevel(9)">Level 9</button>
+      <button onclick="startLevel(10)">Level 10</button>
+    </div>
+
+    <!-- Main Typing Tutorial Section -->
+    <div id="typing-container" style="display:none;">
+      <div class="sentence" id="sentence"></div>
+
+      <div class="input-container">
+        <input type="text" id="typing-input" placeholder="Start typing here..." oninput="checkTyping()"
+          onkeydown="handleKeyPress(event)" autocomplete="off" autocorrect="off" autocapitalize="off"
+          spellcheck="false" />
+      </div>
+
+      <div class="feedback" id="feedback">Keep going!</div>
+      <div class="timer" id="timer">Time: 0s</div>
+
+      <!-- Keyboard Display -->
+      <!-- Keyboard Display -->
+      <div class="keyboard">
+        <div class="keyboard-row">
+          <span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span>
+          <span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span>
+        </div>
+        <div class="keyboard-row">
+          <span>A</span><span>S</span><span>D</span><span>F</span><span>G</span>
+          <span>H</span><span>J</span><span>K</span><span>L</span>
+        </div>
+        <div class="keyboard-row">
+          <span>Z</span><span>X</span><span>C</span><span>V</span>
+          <span>B</span><span>N</span><span>M</span>
+        </div>
+      </div>
+
+      <!-- Back Button -->
+      <!-- Back Button -->
+      <button class="menu-button" onclick="goBackToMenu()">Back to Menu</button>
+    </div>
+  </div>
+
+  <!-- Popup Modal -->
+  <!-- Overlay -->
+  <div id="overlay"></div>
+
+  <!-- Popup Modal -->
+  <div id="popup">
+    <div class="popup-content">
+      <p id="popup-message"></p>
+      <div class="popup-buttons">
+        <button onclick="repeatLevel()">Repeat Level</button>
+        <button onclick="nextLevel()">Next Level</button>
+        <button onclick="goBackToMenu()">Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Audio for key press -->
+  <audio id="key-sound" src="key-press.mp3" preload="auto"></audio>
+  <div class="back-button" onclick="goBack()">&#8592;Back</div>
+  <!-- this is script of go to back Page -->
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+  </script>
+
+  <script>
+    // Word sets for each level
+    const levelWords = {
+      1: ["the", "quick", "fox", "jumps", "jayesh", "harshal", "rohit", "jug", "queue", "stack", "mean", "one", "pill", "stand", "sit", "soap", "man", "deal", "can"],
+      2: ["The", "lazy", "dog", "over", "a", "hill", "wander", "flock", "silent", "meadow", "echo", "stone", "whisper", "brook", "shade"],
+      3: ["Sphinx", "of", "black", "quartz", "judge", "my", "vow", "arcane", "mystic", "glyph", "phantom", "aura", "fable", "vortex", "oracle"],
+      4: ["Pack", "my", "box", "with", "five", "dozen", "liquor", "jugs", "hollow", "velvet", "whisper", "riddle", "timber", "frozen", "spirit"],
+      5: ["Jackdaws", "love", "my", "big", "sphinx", "of", "quartz", "labyrinth", "nebula", "serpent", "gargoyle", "paradox", "silent", "zephyr", "solitude"],
+      6: ["How", "razor", "sharp", "is", "the", "sphinx", "of", "black", "quartz", "ethereal", "myriad", "halcyon", "enigma", "vigilant", "aegis"],
+      7: ["Zebras", "and", "jaguar", "faced", "the", "back", "woods", "verdant", "mirage", "onyx", "echoing", "seraph", "twilight", "luminous", "tranquil"],
+      8: ["Cwm", "fjord", "bank", "glyph", "squiz", "numb", "vexed", "cryptic", "phantasm", "gossamer", "diaphanous", "spectral", "arcadia", "reverie", "fathom"],
+      9: ["Quizzical", "vortex", "glyph", "zephyr", "jovial", "mnemonic", "opaque", "tranquil", "zenith", "azure", "cascade", "nimbus", "vigilant", "labyrinth", "serendipity"],
+      10: ["Oblivion", "crescent", "mystique", "eloquent", "phoenix", "eclipse", "wanderlust", "paradox", "nebula", "quasar", "aegis", "cryptic", "enigma", "solitude", "vortex"]
+    };
+
+    let currentLevel = 0;
+    let currentWordIndex = 0;
+    let timer;
+    let startTime;
+    let timeElapsed = 0;
+
+    const sentenceDisplay = document.getElementById("sentence");
+    const typingInput = document.getElementById("typing-input");
+    const feedbackDisplay = document.getElementById("feedback");
+    const timerDisplay = document.getElementById("timer");
+    const levelMenu = document.getElementById("level-menu");
+    const typingContainer = document.getElementById("typing-container");
+    const keyboardKeys = document.querySelectorAll(".keyboard span");
+    const popup = document.getElementById("popup");
+    const popupMessage = document.getElementById("popup-message");
+    const keySound = document.getElementById("key-sound");
+
+    function startLevel(level) {
+      levelMenu.style.display = "none";
+      typingContainer.style.display = "block";
+      currentLevel = level;
+      currentWordIndex = 0;
+      startTest();
+    }
+
+    function startTest() {
+      typingInput.value = "";
+      typingInput.focus();
+      feedbackDisplay.textContent = "Keep going!";
+      feedbackDisplay.className = "feedback"; // reset classes
+      timeElapsed = 0;
+      startTime = Date.now();
+      timerDisplay.textContent = "Time: 0s";
+      timer = setInterval(updateTimer, 1000);
+      updateSentenceDisplay();
+    }
+
+    function updateTimer() {
+      timeElapsed = Math.floor((Date.now() - startTime) / 1000);
+      timerDisplay.textContent = `Time: ${timeElapsed}s`;
+    }
+
+    function checkTyping() {
+      const typedText = typingInput.value.trim();
+      const currentWord = levelWords[currentLevel][currentWordIndex];
+
+      if (typedText === currentWord) {
+        feedbackDisplay.textContent = "Correct!";
+        feedbackDisplay.className = "feedback show completed";
+
+        // Clear the input for next word
+        typingInput.value = "";
+        currentWordIndex++;
+        updateSentenceDisplay();
+
+        if (currentWordIndex === levelWords[currentLevel].length) {
+          clearInterval(timer);
+          // Calculate accuracy and WPM
+          const stats = calculateStats();
+          saveHighScore(currentLevel, timeElapsed);
+
+          // Show popup with stats and options
+          showPopup(
+            `Level ${currentLevel} completed!<br>
+        Time: ${timeElapsed}s<br>
+          WPM: ${stats.wpm}<br>
+            Accuracy: ${stats.accuracy}%<br>
+              Best Time: ${getHighScore(currentLevel)}s`
+          );
+        }
+      } else {
+        // Only show error if typing is non-empty and not correct yet
+        if (typedText.length > 0) {
+          feedbackDisplay.textContent = "Incorrect, try again!";
+          feedbackDisplay.className = "feedback show error";
+        } else {
+          feedbackDisplay.textContent = "Keep going!";
+          feedbackDisplay.className = "feedback";
+        }
+      }
+    }
+
+    function updateSentenceDisplay() {
+      const sentence = levelWords[currentLevel];
+      sentenceDisplay.innerHTML = "";
+      sentence.forEach((word, index) => {
+        const span = document.createElement("span");
+        span.textContent = word;
+        if (index === currentWordIndex) {
+          span.classList.add("highlight");
+        }
+        sentenceDisplay.appendChild(span);
+      });
+    }
+
+    // Handle keyboard press for highlighting and sound
+    function handleKeyPress(event) {
+      const keyPressed = event.key.toUpperCase();
+
+      // Highlight the key
+      keyboardKeys.forEach((key) => {
+        if (key.textContent === keyPressed) {
+          key.classList.add("highlight");
+        }
+      });
+
+      // Play sound
+      if (!keySound.paused) {
+        keySound.pause();
+        keySound.currentTime = 0;
+      }
+      keySound.play();
+
+      // Remove highlight after short delay
+      setTimeout(() => {
+        keyboardKeys.forEach((key) => {
+          key.classList.remove("highlight");
+        });
+      }, 100);
+    }
+
+    function goBackToMenu() {
+      closePopup();
+      levelMenu.style.display = "flex";
+      typingContainer.style.display = "none";
+      clearInterval(timer);
+      feedbackDisplay.textContent = "";
+    }
+
+    // Calculate accuracy and WPM
+    function calculateStats() {
+      const totalWords = levelWords[currentLevel].length;
+      const totalChars = levelWords[currentLevel].join("").length;
+      // Approximation: accuracy = 100% if all typed correctly (since we allow retry)
+      const accuracy = 100;
+      const wpm = timeElapsed > 0 ? ((totalWords / timeElapsed) * 60).toFixed(2) : 0;
+      return { accuracy, wpm };
+    }
+
+    // Save and get high score (best time)
+    function saveHighScore(level, time) {
+      const key = `level${level}_bestTime`;
+      const bestTime = localStorage.getItem(key);
+      if (!bestTime || time < bestTime) {
+        localStorage.setItem(key, time);
+      }
+    }
+
+    function getHighScore(level) {
+      const key = `level${level}_bestTime`;
+      return localStorage.getItem(key) || "N/A";
+    }
+
+    // Popup controls
+    function showPopup(message) {
+      popupMessage.innerHTML = message;
+      overlay.style.display = "block"; // blur behind popup
+      popup.style.display = "block";   // show popup
+    }
+
+    function closePopup() {
+      overlay.style.display = "none"; // hide blur
+      popup.style.display = "none";   // hide popup
+    }
+
+
+    function repeatLevel() {
+      closePopup();
+      startLevel(currentLevel);
+    }
+
+    function nextLevel() {
+      closePopup();
+      if (currentLevel < 10) {
+        startLevel(currentLevel + 1);
+      } else {
+        alert("You have completed all levels!");
+        goBackToMenu();
+      }
+    }
+
+    // Close popup if clicked outside content
+    window.onclick = function (event) {
+      if (event.target == popup) {
+        closePopup();
+      }
+    };
+  </script>
+</body>
+
+</html>

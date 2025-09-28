@@ -1,0 +1,146 @@
+/* General Body Styles */
+body {
+    font-family: 'Arial', sans-serif; 
+    background: linear-gradient(135deg, #6e7dff, #ff6ebf); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Login Container Styles */
+.login-container {
+    background-color: rgba(250, 255, 250,0.6); /* Semi-transparent white */
+    padding: 50px 50px;
+    border-radius: 20px;
+    box-shadow: 0 7px 14px rgba(0, 0, 0, 0.5);
+    width: 50%;
+    max-width: 300px;
+    text-align: center;
+}
+
+/* Form Heading */
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 2em;
+    font-weight: 500; /* Slightly lighter font-weight */
+}
+
+/* Input Group Styles */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 1.1em;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1em;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+    font-family: 'Roboto', sans-serif; /* Apply font to input fields */
+}
+
+.input-group input:focus {
+    border-color: #2575fc; /* Focused border color */
+}
+
+/* Login Button Styles */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #2575fc;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: 500; /* Slightly lighter font-weight */
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+
+/* General Body Styles */
+body {
+    font-family: 'Poppins', sans-serif; /* Using Poppins font */
+    background-color: #383f4c; /* Dark background for contrast */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+
+
+/* Typing Text Container */
+.typing-container {
+    text-align: center;
+}
+
+
+/* Typing Effect on Text */
+.typing-effect {
+    font-family:'Poppins',sans-serif;	
+    font-size: 3rem;
+    font-weight: 600;
+    color: #fff;
+    overflow: hidden;   /* Ensures text is hidden while typing */
+    white-space: nowrap;
+    border-right: 4px solid #00ff99; /* Cursor effect */
+    width: 0; /* Initially set to 0 width */
+    animation: typing 2s steps(15) 1s forwards, blink 0.75s step-end infinite; /* Typing and blinking cursor effects */
+}
+
+/* Typing Animation */
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 20ch;   /* Adjust based on the number of characters in your text */
+    }
+}
+
+/* Blinking Cursor Effect */
+@keyframes blink {
+    40% {
+        border-color: transparent;
+    }
+}
+
+
+        
+.signup-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #2575fc;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: 500; /* Slightly lighter font-weight */
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.signup-btn:hover
+{
+	color:#333;
+}
+
+.login-btn:hover
+{
+	color:#333;
+}

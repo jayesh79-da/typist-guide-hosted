@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="icon" href="ty.png" type="image/png" />
+
+	<title>MCQ Quiz</title>
+	<style>
+		/* Start Quiz button */
+		#startBtn {
+			font-size: 16px;
+			padding: 14px 28px;
+			border-radius: 12px;
+			border: none;
+			cursor: pointer;
+			font-weight: bold;
+			transition: all 0.3s ease;
+			position: relative;
+			overflow: hidden;
+			box-shadow: 0 6px 18px rgba(255, 255, 255, 0.25);
+			background: linear-gradient(135deg, #3498db);
+			/* Orange-Pink gradient */
+			/* color: white; */
+			color: rgb(255, 255, 255);
+			/* 👈 text hamesha black */
+		}
+
+		/* Hover effect */
+		#startBtn:hover {
+			color: white;
+			transform: translateY(-3px) scale(1.05);
+			box-shadow: 0 10px 25px rgba(255, 255, 255, 0.35);
+		}
+
+		/* Press effect */
+		#startBtn:active {
+			color: white;
+			transform: translateY(1px) scale(0.97);
+			box-shadow: 0 4px 12px rgb(255, 255, 255);
+		}
+
+		/* Ripple effect */
+		#startBtn::after {
+			color: white;
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 0;
+			height: 0;
+			/* background: #fffefece; */
+			transform: translate(-50%, -50%);
+			border-radius: 50%;
+			transition: width 0.4s ease, height 0.4s ease;
+		}
+
+		#startBtn:hover::after {
+			width: 200%;
+			height: 500%;
+		}
+
+		body {
+			position: relative;
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			text-align: center;
+			height: 100vh;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+			/* scroll se bache */
+		}
+
+		/* Background blur using ::before */
+		body::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background: url('12.jpg') no-repeat center/cover;
+			filter: blur(6px);
+			/* 👈 Blur amount yaha adjust kar */
+			z-index: -1;
+			/* content ke peeche rahe */
+		}
+
+
+		.container {
+			background: rgb(230, 229, 229);
+			padding: 35px 40px;
+			/* padding thoda bada kiya */
+			border-radius: 16px;
+			border: 3px solid #070202;
+			/* 👈 border style + width + color */
+			/* thoda smooth corners */
+			box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+			width: 500px;
+			/* width bada kiya */
+			max-width: 90%;
+			/* small screens me fit ho jaye */
+			transition: transform 0.3s ease, box-shadow 0.3s ease;
+		}
+
+
+		/* .container:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 25px 40px rgba(0, 0, 0, 0.35);
+		}
+
+
+		.container:hover {
+			transform: translateY(-5px);
+			box-shadow: 0 25px 40px rgba(0, 0, 0, 0.35);
+		} */
+
+		h2 {
+			color: #34495e;
+			font-size: 26px;
+			margin-bottom: 20px;
+			text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+		}
+
+		select {
+			width: 100%;
+			padding: 12px;
+			font-size: 16px;
+			border: 2px solid #3498db;
+			border-radius: 10px;
+			background: #dfdddd;
+			color: #34495e;
+			margin-bottom: 20px;
+			transition: border 0.3s ease, transform 0.2s ease;
+		}
+
+		select:focus {
+			border-color: #2980b9;
+			transform: scale(1.02);
+			outline: none;
+		}
+
+		#quiz {
+			display: none;
+			animation: fadeIn 0.5s ease;
+		}
+
+		@keyframes fadeIn {
+			0% {
+				opacity: 0;
+				transform: translateY(10px);
+			}
+
+			100% {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.question {
+			font-size: 19px;
+			margin: 20px 0 15px 0;
+			color: #2c3e50;
+		}
+
+		.options label {
+			display: block;
+			background: #fdfdfd;
+			padding: 12px;
+			border-radius: 8px;
+			margin-bottom: 8px;
+			cursor: pointer;
+			border: 2px solid #3498db;
+			color: #2c3e50;
+			font-size: 16px;
+			transition: all 0.3s ease-in-out;
+		}
+
+		.options label:hover {
+			background: #ecf0f1;
+			transform: scale(1.02);
+		}
+
+		.options input {
+			margin-right: 12px;
+			cursor: pointer;
+		}
+
+		#timer {
+			font-size: 16px;
+			font-weight: bold;
+			margin-top: 10px;
+			color: #e74c3c;
+			animation: pulse 1.5s infinite;
+		}
+
+		@keyframes pulse {
+			0% {
+				color: #e74c3c;
+			}
+
+			50% {
+				color: #c0392b;
+			}
+
+			100% {
+				color: #e74c3c;
+			}
+		}
+
+		#score {
+			font-size: 20px;
+			font-weight: bold;
+			margin-top: 20px;
+			color: #27ae60;
+			display: none;
+			animation: pop 0.5s ease;
+		}
+
+		@keyframes pop {
+			0% {
+				transform: scale(0.5);
+				opacity: 0;
+			}
+
+			100% {
+				transform: scale(1);
+				opacity: 1;
+			}
+		}
+
+		.nav-buttons {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-top: 25px;
+		}
+
+		#progress {
+			font-weight: bold;
+			color: #34495e;
+			flex-grow: 1;
+			text-align: center;
+		}
+
+		/* ---------- ATTRACTIVE NAV & SUBMIT BUTTONS ---------- */
+		#prevBtn,
+		#nextBtn,
+		#submitBtn {
+			font-size: 16px;
+			padding: 15px 15px;
+			border-radius: 12px;
+			border: none;
+			cursor: pointer;
+			font-weight: bold;
+			transition: all 0.3s ease;
+			position: relative;
+			overflow: hidden;
+			justify-content: center;
+			align-items: center;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+		}
+
+		#prevBtn {
+			line-height: 1;
+			background: linear-gradient(135deg, #3498db);
+			color: rgb(255, 255, 255);
+		}
+
+		#nextBtn {
+			background: linear-gradient(135deg, #3498db);
+			color: rgb(255, 255, 255);
+		}
+
+		#submitBtn {
+			background: linear-gradient(135deg, #3498db);
+			color: rgb(255, 254, 254);
+			font-size: 15px;
+			border-radius: 12px;
+			/* text chhota */
+			padding: 15px 22px;
+			/* andar ki space kam */
+			width: auto;
+			/* fixed width hata de */
+			min-width: 80px;
+			/* optional - chhota rakhe */
+		}
+
+
+		#submitBtn:hover {
+			transform: translateY(-3px) scale(1.05);
+			box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+		}
+
+		#prevBtn:active,
+		#nextBtn:active,
+		#submitBtn:active {
+			transform: translateY(1px) scale(0.97);
+			box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+		}
+
+		#prevBtn::after,
+		#nextBtn::after,
+		#submitBtn::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 0;
+			height: 0;
+			background: rgba(255, 255, 255, 0.3);
+			transform: translate(-50%, -50%);
+			border-radius: 50%;
+			transition: width 0.4s ease, height 0.4s ease;
+		}
+
+		#prevBtn:hover::after,
+		#nextBtn:hover::after,
+		#submitBtn:hover::after {
+			width: 200%;
+			height: 500%;
+		}
+
+		.submit-button button {
+			width: 100%;
+			margin-top: 15px;
+			font-weight: bold;
+		}
+
+		.back-button {
+			position: fixed;
+			top: 20px;
+			left: 20px;
+			background-color: rgba(255, 255, 255, 0.85);
+			color: #0c0f11;
+			font-weight: bold;
+			font-size: 16px;
+			padding: 10px 16px;
+			border-radius: 30px;
+			box-shadow: 0 4px 10px rgba(12, 12, 12, 0.3);
+			cursor: pointer;
+			transition: all 0.3s ease;
+			z-index: 999;
+		}
+
+		.back-button:hover {
+			background-color: #070202;
+			color: white;
+			transform: scale(1.05);
+		}
+
+
+
+		.nav-buttons {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-top: 25px;
+		}
+
+		/* Progress span fixed center */
+		#progress {
+			font-weight: bold;
+			color: #2c3e50;
+			flex: 1;
+			text-align: center;
+		}
+
+		/* Make buttons space consistent */
+		.nav-buttons button {
+			width: 100px;
+			/* ya apne hisab se */
+		}
+	</style>
+
+</head>
+
+<body>
+	<div class="container">
+		<h2>MCQ Quiz</h2>
+		<label for=""></label>
+		<select id="paperSelect">
+			<option value="">--Select the Question Paper--</option>
+			<option value="paper1">Question Paper 1</option>
+			<option value="paper2">Question Paper 2</option>
+			<option value="paper3">Question Paper 3</option>
+			<option value="paper4">Question Paper 4</option>
+			<option value="paper5">Question Paper 5</option>
+			<option value="paper6">Question Paper 6</option>
+			<option value="paper7">Question Paper 7</option>
+			<option value="paper8">Question Paper 8</option>
+			<option value="paper9">Question Paper 9</option>
+			<option value="paper10">Question Paper 10</option>
+
+
+		</select>
+		<button id="startBtn" onclick="startQuiz()">Start Quiz</button>
+
+		<div id="quiz">
+			<p id="timer"></p>
+			<p class="question" id="question"></p>
+			<div class="options" id="options"></div>
+
+			<div class="nav-buttons">
+				<button id="prevBtn" onclick="prevQuestion()">◀Previous</button>
+				<span id="progress">1/2</span>
+				<button id="nextBtn" onclick="nextQuestion()">▶ Next</button>
+			</div>
+
+			<div class="submit-button">
+				<button id="submitBtn" onclick="submitQuiz()">Submit</button>
+			</div>
+		</div>
+		<p id="score"></p>
+	</div>
+
+
+	<div class="back-button" onclick="goBack()">&#8592; Back</div>
+	<!-- this is script of go to back Page -->
+	<script>
+		function goBack() {
+			window.history.back();
+		}
+	</script>
+
+
+
+
+	<script>
+		const papers = {
+			paper1:
+				[
+					{ "question": "1. Which file extension is used for PowerPoint presentations?", "options": [".docx", ".xlsx", ".pptx", ".txt"], "answer": ".pptx" },
+					{ "question": "2. In Excel, what symbol is used to start a formula?", "options": ["=", "+", "@", "#"], "answer": "=" },
+					{ "question": "3. In MS Word, which key combination is used to paste text?", "options": ["Ctrl + C", "Ctrl + X", "Ctrl + V", "Ctrl + Z"], "answer": "Ctrl + V" },
+					{ "question": "4. Which of the following is an input device?", "options": ["Monitor", "Printer", "Keyboard", "Speaker"], "answer": "Keyboard" },
+					{ "question": "5. Which view is used to run a PowerPoint presentation?", "options": ["Outline View", "Slide Sorter", "Reading View", "Slide Show"], "answer": "Slide Show" },
+					{ "question": "6. Which feature helps to correct spelling mistakes in MS Word?", "options": ["AutoFormat", "Spell Check", "Track Changes", "Mail Merge"], "answer": "Spell Check" },
+					{ "question": "7. In Excel, what does the function SUM(A1:A5) do?", "options": ["Subtracts values", "Adds values", "Finds average", "Finds minimum"], "answer": "Adds values" },
+					{ "question": "8. Which of these is a default font in MS Word?", "options": ["Verdana", "Times New Roman", "Tahoma", "Impact"], "answer": "Times New Roman" },
+					{ "question": "9. The shortcut for undoing an action in Word is:", "options": ["Ctrl + A", "Ctrl + Z", "Ctrl + U", "Ctrl + Y"], "answer": "Ctrl + Z" },
+					{ "question": "10. What is the main function of an operating system?", "options": ["Run web browsers", "Manage hardware and software", "Display websites", "Play videos"], "answer": "Manage hardware and software" },
+					{ "question": "11. In PowerPoint, which option is used to insert animation?", "options": ["Design", "Review", "Animations", "File"], "answer": "Animations" },
+					{ "question": "12. Which Excel function gives the highest value in a range?", "options": ["SUM", "MAX", "AVERAGE", "COUNT"], "answer": "MAX" },
+					{ "question": "13. Which tool is used to highlight text in Word?", "options": ["Bold", "Font Color", "Highlight", "Underline"], "answer": "Highlight" },
+					{ "question": "14. CPU stands for:", "options": ["Central Processing Unit", "Computer Personal Unit", "Central Programming Unit", "Control Panel Unit"], "answer": "Central Processing Unit" },
+					{ "question": "15. In Excel, what does the cell reference B2 refer to?", "options": ["Row B, Column 2", "Column B, Row 2", "Row 2, Column A", "Row 2, Column B"], "answer": "Column B, Row 2" },
+					{ "question": "16. In Word, which feature allows text to automatically move to the next line?", "options": ["Page Break", "Word Wrap", "Paragraph", "Text Alignment"], "answer": "Word Wrap" },
+					{ "question": "17. Which of these is not a storage device?", "options": ["Hard Drive", "RAM", "CD", "Pen Drive"], "answer": "RAM" },
+					{ "question": "18. Which PowerPoint feature allows you to apply visual effects to text or objects?", "options": ["Transitions", "Animations", "Layout", "Theme"], "answer": "Animations" },
+					{ "question": "19. In Excel, what does Ctrl + ; (semicolon) do?", "options": ["Inserts a formula", "Inserts current time", "Inserts current date", "Inserts a chart"], "answer": "Inserts current date" },
+					{ "question": "20. Which key is used to refresh a webpage or document?", "options": ["F1", "F2", "F3", "F5"], "answer": "F5" },
+					{ "question": "21. Which part of a computer temporarily holds data for processing?", "options": ["Hard Disk", "ROM", "RAM", "USB"], "answer": "RAM" },
+					{ "question": "22. In Word, what is the default file extension for documents?", "options": [".doc", ".docx", ".pdf", ".txt"], "answer": ".docx" },
+					{ "question": "23. What is the use of slide master in PowerPoint?", "options": ["To insert audio", "To apply theme and layout to slides", "To print slides", "To change slide size"], "answer": "To apply theme and layout to slides" },
+					{ "question": "24. Excel files are also called:", "options": ["Documents", "Slides", "Workbooks", "Worksheets"], "answer": "Workbooks" },
+					{ "question": "25. In Word, to align text to the right, you use:", "options": ["Ctrl + L", "Ctrl + E", "Ctrl + R", "Ctrl + J"], "answer": "Ctrl + R" }
+				],
+
+
+			paper2:
+				[
+					{ question: "1. What does the Red Underline in MS Word indicate?", options: ["Grammar error", "Spelling error", "Formatting error", "Bold text"], answer: "Spelling error" },
+					{ question: "2. Which of the following is used to perform calculations in Excel?", options: ["Charts", "Tables", "Formulas", "Templates"], answer: "Formulas" },
+					{ question: "3. In PowerPoint, what is the use of Slide Sorter view?", options: ["To edit text", "To add animations", "To rearrange slides", "To insert videos"], answer: "To rearrange slides" },
+					{ question: "4. Which shortcut key is used to copy selected text?", options: ["Ctrl + X", "Ctrl + C", "Ctrl + V", "Ctrl + P"], answer: "Ctrl + C" },
+					{ question: "5. Which storage device is not removable?", options: ["DVD", "USB Flash Drive", "Hard Disk Drive", "Memory Card"], answer: "Hard Disk Drive" },
+					{ question: "6. What is the default orientation of a slide in PowerPoint?", options: ["Landscape", "Portrait", "Square", "Vertical"], answer: "Landscape" },
+					{ question: "7. In Excel, which function returns the number of cells with numbers?", options: ["COUNT", "COUNTA", "COUNTIF", "SUM"], answer: "COUNT" },
+					{ question: "8. What does Ctrl + B do in MS Word?", options: ["Underline", "Italic", "Bold", "Save"], answer: "Bold" },
+					{ question: "9. Which software is used for data analysis and spreadsheet work?", options: ["PowerPoint", "WordPad", "Excel", "Notepad"], answer: "Excel" },
+					{ question: "10. Which key is used to insert a new slide in PowerPoint?", options: ["Ctrl + M", "Ctrl + N", "Ctrl + P", "Ctrl + S"], answer: "Ctrl + M" },
+					{ question: "11. In Excel, which chart is best for showing trends over time?", options: ["Pie chart", "Line chart", "Bar chart", "Column chart"], answer: "Line chart" },
+					{ question: "12. In Word, what is used to set page borders?", options: ["Format > Font", "Insert > Picture", "Design > Page Borders", "Layout > Margins"], answer: "Design > Page Borders" },
+					{ question: "13. What is the full form of PDF?", options: ["Printable Document Format", "Portable Document Format", "Private Document File", "Page Design Format"], answer: "Portable Document Format" },
+					{ question: "14. What does the term GUI stand for?", options: ["Graphic User Interface", "General User Interface", "Graphical Uniform Interface", "Graphical User Input"], answer: "Graphic User Interface" },
+					{ question: "15. In Excel, which symbol is used to lock a cell reference?", options: ["#", "$", "%", "&"], answer: "$" },
+					{ question: "16. Which Word feature lets you combine documents for mass mailing?", options: ["Mail Merge", "Track Changes", "Hyperlink", "Format Painter"], answer: "Mail Merge" },
+					{ question: "17. In PowerPoint, what is a transition?", options: ["Text effect", "Chart style", "Slide switching effect", "Audio background"], answer: "Slide switching effect" },
+					{ question: "18. What does CPU do?", options: ["Stores data", "Processes instructions", "Displays information", "Inputs text"], answer: "Processes instructions" },
+					{ question: "19. Which view in Word allows you to see how your document will look when printed?", options: ["Outline View", "Print Layout", "Draft View", "Web Layout"], answer: "Print Layout" },
+					{ question: "20. In Excel, which function returns the average of a range?", options: ["TOTAL", "MAX", "AVERAGE", "SUMIF"], answer: "AVERAGE" },
+					{ question: "21. Ctrl + P is used for:", options: ["Pasting", "Previewing", "Printing", "Playing"], answer: "Printing" },
+					{ question: "22. In MS Word, what does the Format Painter do?", options: ["Paints the page", "Changes font color", "Copies formatting", "Inserts image"], answer: "Copies formatting" },
+					{ question: "23. Which of the following is NOT an operating system?", options: ["Windows", "Android", "MS Word", "macOS"], answer: "MS Word" },
+					{ question: "24. In PowerPoint, what is the use of Master Slide?", options: ["Add footer", "Control design of all slides", "Add images", "Add transitions"], answer: "Control design of all slides" },
+					{ question: "25. In Excel, the intersection of a row and column is called:", options: ["Cell", "Box", "Block", "Grid"], answer: "Cell" }
+				],
+
+
+			paper3:
+				[
+					{ "question": "1. Which shortcut key is used to save a document in MS Word?", "options": ["Ctrl + S", "Ctrl + O", "Ctrl + N", "Ctrl + P"], "answer": "Ctrl + S" },
+					{ "question": "2. In Excel, which of the following is used to count non-empty cells?", "options": ["COUNT", "COUNTA", "COUNTBLANK", "SUM"], "answer": "COUNTA" },
+					{ "question": "3. In PowerPoint, what is the use of the Slide Master?", "options": ["Add images", "Control slide layout/design", "Insert new slides", "Animate text"], "answer": "Control slide layout/design" },
+					{ "question": "4. What does RAM stand for?", "options": ["Read Access Memory", "Random Access Memory", "Ready Access Module", "Random Allocation Mode"], "answer": "Random Access Memory" },
+					{ "question": "5. In Word, which menu is used to insert page numbers?", "options": ["Insert", "Layout", "Design", "Review"], "answer": "Insert" },
+					{ "question": "6. Which of these file extensions is related to Excel?", "options": [".docx", ".pptx", ".xlsx", ".html"], "answer": ".xlsx" },
+					{ "question": "7. What is the default alignment of text in MS Word?", "options": ["Center", "Justify", "Left", "Right"], "answer": "Left" },
+					{ "question": "8. Which of these is a valid PowerPoint view?", "options": ["Reading View", "Print View", "Document View", "Text View"], "answer": "Reading View" },
+					{ "question": "9. What does the Ctrl + F shortcut do in MS applications?", "options": ["Save", "Find", "Format", "Fill"], "answer": "Find" },
+					{ "question": "10. In Excel, the small square at the bottom-right of the cell is called:", "options": ["Cell Drag", "Fill Handle", "Selector", "Box Tool"], "answer": "Fill Handle" },
+					{ "question": "11. Which input device is used to draw images on a screen?", "options": ["Keyboard", "Mouse", "Touchpad", "Graphics Tablet"], "answer": "Graphics Tablet" },
+					{ "question": "12. In MS Word, the feature “Track Changes” is used for:", "options": ["Counting words", "Spell checking", "Document editing collaboration", "Formatting text"], "answer": "Document editing collaboration" },
+					{ "question": "13. What is the maximum number of columns in Excel 2016?", "options": ["16,384", "10,000", "256", "1,048,576"], "answer": "16,384" },
+					{ "question": "14. Which software is used to create slide-based presentations?", "options": ["Excel", "Word", "PowerPoint", "Notepad"], "answer": "PowerPoint" },
+					{ "question": "15. What is the function of the Backspace key?", "options": ["Moves cursor forward", "Deletes character to the left", "Adds space", "Deletes entire word"], "answer": "Deletes character to the left" },
+					{ "question": "16. In Excel, which formula adds values from A1 to A10?", "options": ["=SUM(A1;A10)", "=ADD(A1:A10)", "=SUM(A1:A10)", "=A1+A10"], "answer": "=SUM(A1:A10)" },
+					{ "question": "17. In Word, double-clicking a word selects:", "options": ["Whole line", "Single character", "The entire document", "The word"], "answer": "The word" },
+					{ "question": "18. What does the function =IF(A1>10, \"High\", \"Low\") do?", "options": ["Multiplies A1 by 10", "Displays “High” if A1 is more than 10, else “Low”", "Sums A1 and 10", "Returns a blank cell"], "answer": "Displays “High” if A1 is more than 10, else “Low”" },
+					{ "question": "19. Which of the following is a search engine?", "options": ["Excel", "Google", "Facebook", "Windows"], "answer": "Google" },
+					{ "question": "20. The slide transition effect is available under which tab in PowerPoint?", "options": ["Home", "Design", "Animations", "Transitions"], "answer": "Transitions" },
+					{ "question": "21. What is used to send the same letter to many people in Word?", "options": ["Header", "Footer", "Mail Merge", "Hyperlink"], "answer": "Mail Merge" },
+					{ "question": "22. Excel files are saved with which extension?", "options": [".xls or .xlsx", ".doc", ".ppt", ".txt"], "answer": ".xls or .xlsx" },
+					{ "question": "23. Which key is used to delete the character in front of the cursor?", "options": ["Backspace", "Shift", "Delete", "Esc"], "answer": "Delete" },
+					{ "question": "24. What is the maximum zoom percentage in PowerPoint?", "options": ["100%", "200%", "400%", "500%"], "answer": "400%" },
+					{ "question": "25. Which of these is not a browser?", "options": ["Chrome", "Firefox", "Excel", "Edge"], "answer": "Excel" }
+				],
+
+			paper4:
+				[
+					{ "question": "1. Which tab in Word contains the \"Margins\" option?", "options": ["Home", "Insert", "Layout", "Design"], "answer": "Layout" },
+					{ "question": "2. In Excel, which of the following is a logical function?", "options": ["SUM", "IF", "MAX", "COUNT"], "answer": "IF" },
+					{ "question": "3. What does \"Slide Layout\" in PowerPoint control?", "options": ["Font size", "Slide timing", "Placeholder positions", "Background music"], "answer": "Placeholder positions" },
+					{ "question": "4. Which part of the computer is considered the \"brain\"?", "options": ["RAM", "ROM", "CPU", "Hard Drive"], "answer": "CPU" },
+					{ "question": "5. In Word, to insert a table, you use:", "options": ["Layout > Table", "Home > Insert", "Insert > Table", "File > Insert"], "answer": "Insert > Table" },
+					{ "question": "6. What does .PPTX represent?", "options": ["Excel File", "Word File", "PowerPoint File", "Image File"], "answer": "PowerPoint File" },
+					{ "question": "7. In Excel, which function returns the lowest value?", "options": ["MIN", "LOW", "SMALL", "BASE"], "answer": "MIN" },
+					{ "question": "8. Ctrl + U is the shortcut for:", "options": ["Undo", "Underline", "Update", "Upload"], "answer": "Underline" },
+					{ "question": "9. A hyperlink can be inserted using:", "options": ["Ctrl + H", "Ctrl + K", "Ctrl + M", "Ctrl + G"], "answer": "Ctrl + K" },
+					{ "question": "10. Which of the following is a valid cell address in Excel?", "options": ["A-1", "1B", "A1", "1:A"], "answer": "A1" },
+					{ "question": "11. Which view shows all slides in thumbnail form in PowerPoint?", "options": ["Normal View", "Slide Sorter View", "Reading View", "Notes Page View"], "answer": "Slide Sorter View" },
+					{ "question": "12. What is a bit?", "options": ["4 bytes", "8 bytes", "Smallest unit of data", "A type of software"], "answer": "Smallest unit of data" },
+					{ "question": "13. What is the use of headers in Word?", "options": ["To insert charts", "To add links", "To show text at the top of each page", "To add borders"], "answer": "To show text at the top of each page" },
+					{ "question": "14. Which Excel function counts blank cells?", "options": ["COUNT", "ISBLANK", "COUNTA", "COUNTBLANK"], "answer": "COUNTBLANK" },
+					{ "question": "15. Which tab contains “SmartArt” in PowerPoint?", "options": ["File", "Home", "Insert", "Design"], "answer": "Insert" },
+					{ "question": "16. What does the function =ROUND(3.14159, 2) return?", "options": ["3.14", "3.1", "3.141", "3.15"], "answer": "3.14" },
+					{ "question": "17. In Word, Ctrl + E is used for:", "options": ["Right alignment", "Left alignment", "Center alignment", "Justify alignment"], "answer": "Center alignment" },
+					{ "question": "18. What is the function of the Recycle Bin in Windows?", "options": ["Run files", "Store shortcuts", "Delete files permanently", "Temporarily store deleted files"], "answer": "Temporarily store deleted files" },
+					{ "question": "19. Which key combination is used to create a new document in Word?", "options": ["Ctrl + W", "Ctrl + S", "Ctrl + N", "Ctrl + O"], "answer": "Ctrl + N" },
+					{ "question": "20. In PowerPoint, which feature lets you apply movement to text?", "options": ["Design", "Slide Master", "Animations", "Transition"], "answer": "Animations" },
+					{ "question": "21. What is the file extension of MS Word 2010 file?", "options": [".doc", ".docx", ".txt", ".xml"], "answer": ".docx" },
+					{ "question": "22. What is the default font in MS Word (latest versions)?", "options": ["Times New Roman", "Calibri", "Verdana", "Arial"], "answer": "Calibri" },
+					{ "question": "23. In Excel, the dollar sign ($) is used to:", "options": ["Format currency", "Lock cell reference", "Add text", "Show negative numbers"], "answer": "Lock cell reference" },
+					{ "question": "24. In Word, the Ruler can be used to:", "options": ["Set fonts", "Insert images", "Align text/margins", "Create charts"], "answer": "Align text/margins" },
+					{ "question": "25. Which one is a type of computer network?", "options": ["UPS", "RAM", "LAN", "CPU"], "answer": "LAN" }
+				],
+
+			paper5:
+				[
+					{ "question": "1. What does Ctrl + Z do in MS Word?", "options": ["Redo", "Undo", "Cut", "Save"], "answer": "Undo" },
+					{ "question": "2. In Excel, what is the shortcut for AutoSum?", "options": ["Ctrl + A", "Alt + =", "Ctrl + =", "Alt + S"], "answer": "Alt + =" },
+					{ "question": "3. Which tab in PowerPoint allows you to change the theme of your slides?", "options": ["Home", "Design", "Insert", "Review"], "answer": "Design" },
+					{ "question": "4. Which key is used to rename a selected file/folder in Windows?", "options": ["F1", "F2", "F5", "F3"], "answer": "F2" },
+					{ "question": "5. In MS Word, where can you find the option to change line spacing?", "options": ["Layout tab", "Insert tab", "Design tab", "Home tab"], "answer": "Home tab" },
+					{ "question": "6. Which of the following is not a formula in Excel?", "options": ["=SUM(A1:A5)", "=AVG(A1:A5)", "=MIN(A1:A5)", "=IF(A1>10, \"Yes\", \"No\")"], "answer": "=AVG(A1:A5)" },
+					{ "question": "7. What does Slide Transition mean in PowerPoint?", "options": ["Moving object on a slide", "Changing slide background", "Effect between two slides", "Slide sound effect"], "answer": "Effect between two slides" },
+					{ "question": "8. What does BIOS stand for?", "options": ["Binary Input Output System", "Basic Integrated Operating System", "Basic Input Output System", "Bit Input Output System"], "answer": "Basic Input Output System" },
+					{ "question": "9. In Word, which feature allows you to find and replace a word quickly?", "options": ["Navigation Pane", "Replace Tool", "Format Painter", "Bookmark"], "answer": "Replace Tool" },
+					{ "question": "10. What happens when you press Ctrl + X in Word?", "options": ["Copy", "Paste", "Cut", "Undo"], "answer": "Cut" },
+					{ "question": "11. In Excel, the default file extension is:", "options": [".docx", ".xlsx", ".pptx", ".txt"], "answer": ".xlsx" },
+					{ "question": "12. Which part of a computer connects all other components together?", "options": ["RAM", "Hard Drive", "Motherboard", "CPU"], "answer": "Motherboard" },
+					{ "question": "13. In PowerPoint, what does the \"Rehearse Timings\" feature do?", "options": ["Change animation time", "Record narration", "Set slide timing automatically", "Change background"], "answer": "Set slide timing automatically" },
+					{ "question": "14. How many bytes make 1 Kilobyte (KB)?", "options": ["100", "512", "1024", "1000"], "answer": "1024" },
+					{ "question": "15. In Word, “Ctrl + Shift + L” is the shortcut for:", "options": ["Left Align", "Line spacing", "Bullet List", "Insert Link"], "answer": "Bullet List" },
+					{ "question": "16. In Excel, what does the CONCAT function do?", "options": ["Adds numbers", "Finds total", "Combines text", "Multiplies values"], "answer": "Combines text" },
+					{ "question": "17. Which of these is not an MS Office application?", "options": ["Word", "Excel", "Photoshop", "PowerPoint"], "answer": "Photoshop" },
+					{ "question": "18. What is a cell in Excel?", "options": ["A chart", "A single data box", "A file", "A sheet"], "answer": "A single data box" },
+					{ "question": "19. Which tab in PowerPoint contains the “New Slide” button?", "options": ["File", "Design", "Home", "Review"], "answer": "Home" },
+					{ "question": "20. In Word, which feature adds color behind text?", "options": ["Highlight", "Font Color", "Fill Color", "Shadow"], "answer": "Highlight" },
+					{ "question": "21. In computers, what is a folder used for?", "options": ["Store programs only", "Store text only", "Organize files", "Connect internet"], "answer": "Organize files" },
+					{ "question": "22. What does Ctrl + O do in MS Office apps?", "options": ["Save file", "Open file", "Close file", "Create new file"], "answer": "Open file" },
+					{ "question": "23. Excel row numbers start from:", "options": ["A", "0", "1", "10"], "answer": "1" },
+					{ "question": "24. What does the “Zoom” feature do in Word or PowerPoint?", "options": ["Increases brightness", "Changes slide color", "Enlarges or reduces view size", "Adjusts alignment"], "answer": "Enlarges or reduces view size" },
+					{ "question": "25. In Excel, what will =A1&A2 do?", "options": ["Add A1 and A2", "Multiply A1 and A2", "Merge contents as text", "Show an error"], "answer": "Merge contents as text" }
+				],
+
+			paper6:
+				[
+					{ "question": "1. What does Ctrl + Y do in MS Word?", "options": ["Undo", "Redo", "Save", "Copy"], "answer": "Redo" },
+					{ "question": "2. In Excel, which symbol is used before a formula?", "options": ["=", "+", "-", "%"], "answer": "=" },
+					{ "question": "3. In PowerPoint, which feature helps to apply the same design to all slides?", "options": ["Slide Layout", "Slide Sorter", "Slide Master", "SmartArt"], "answer": "Slide Master" },
+					{ "question": "4. What does the term “booting” refer to in computers?", "options": ["Installing software", "Starting the computer", "Shutting down", "Formatting"], "answer": "Starting the computer" },
+					{ "question": "5. In Word, to insert a page break manually, you press:", "options": ["Ctrl + P", "Ctrl + Enter", "Alt + Enter", "Shift + Enter"], "answer": "Ctrl + Enter" },
+					{ "question": "6. In Excel, which of these is a text function?", "options": ["VLOOKUP", "SUM", "CONCATENATE", "MAX"], "answer": "CONCATENATE" },
+					{ "question": "7. Which tab in PowerPoint allows you to insert videos?", "options": ["Home", "Design", "Insert", "Animations"], "answer": "Insert" },
+					{ "question": "8. A byte consists of:", "options": ["4 bits", "8 bits", "16 bits", "32 bits"], "answer": "8 bits" },
+					{ "question": "9. In Word, which option is used to create columns in a document?", "options": ["Insert tab", "Layout tab", "Design tab", "Home tab"], "answer": "Layout tab" },
+					{ "question": "10. Which Excel function is used to count numeric data only?", "options": ["COUNTA", "COUNTBLANK", "COUNT", "COUNTIF"], "answer": "COUNT" },
+					{ "question": "11. What does Ctrl + P do in Word?", "options": ["Paste", "Print", "Page Setup", "Preview"], "answer": "Print" },
+					{ "question": "12. In PowerPoint, the default slide size is:", "options": ["4:3", "16:9", "5:4", "3:2"], "answer": "16:9" },
+					{ "question": "13. What is the use of the “Thesaurus” in MS Word?", "options": ["Find similar words", "Find spellings", "Translate text", "Insert tables"], "answer": "Find similar words" },
+					{ "question": "14. In Excel, what does the function =NOW() return?", "options": ["Current date", "Current time", "Current date and time", "Current year"], "answer": "Current date and time" },
+					{ "question": "15. What does the term “Cloud Storage” mean?", "options": ["Saving files on CD", "Saving files offline", "Saving files on the internet", "Saving on USB"], "answer": "Saving files on the internet" },
+					{ "question": "16. In Word, “Ctrl + Shift + >” increases:", "options": ["Font size", "Line spacing", "Margin", "Indent"], "answer": "Font size" },
+					{ "question": "17. Which PowerPoint view is used for editing individual slides?", "options": ["Slide Show", "Normal View", "Reading View", "Slide Sorter"], "answer": "Normal View" },
+					{ "question": "18. In Excel, which chart type is best to show proportions?", "options": ["Line chart", "Bar chart", "Pie chart", "Area chart"], "answer": "Pie chart" },
+					{ "question": "19. What does the function =LEN(\"ChatGPT\") return?", "options": ["7", "6", "8", "5"], "answer": "7" },
+					{ "question": "20. In Word, “Ctrl + Home” moves the cursor to:", "options": ["End of the document", "End of the line", "Beginning of the document", "Middle of the page"], "answer": "Beginning of the document" },
+					{ "question": "21. In Excel, which key moves to the next worksheet?", "options": ["Ctrl + Tab", "Ctrl + Page Down", "Alt + Down", "Shift + Tab"], "answer": "Ctrl + Page Down" },
+					{ "question": "22. Which option in PowerPoint can be used to insert shapes?", "options": ["Home", "Design", "Animations", "Review"], "answer": "Home" },
+					{ "question": "23. A computer virus is a type of:", "options": ["Hardware", "Anti-virus", "Malware", "Firewall"], "answer": "Malware" },
+					{ "question": "24. Which command is used to save a file with a new name?", "options": ["Save", "Save As", "Print", "Export"], "answer": "Save As" },
+					{ "question": "25. What is the function of the F5 key in PowerPoint?", "options": ["Save", "Start slide show", "Insert image", "Close"], "answer": "Start slide show" }
+				],
+
+			paper7: [
+				{ "question": "1. Which command in MS Word removes the selected text and places it on clipboard?", "options": ["Copy", "Delete", "Cut", "Backspace"], "answer": "Cut" },
+				{ "question": "2. What is the maximum zoom level in MS Word?", "options": ["200%", "400%", "500%", "1000%"], "answer": "500%" },
+				{ "question": "3. In Excel, what is the shortcut to insert a new worksheet?", "options": ["Ctrl + N", "Shift + F11", "Ctrl + W", "Alt + F11"], "answer": "Shift + F11" },
+				{ "question": "4. PowerPoint files are saved with which extension?", "options": [".docx", ".xlsx", ".pptx", ".txt"], "answer": ".pptx" },
+				{ "question": "5. What is the blinking symbol on the screen where the next character appears called?", "options": ["Cursor", "Pointer", "Blinker", "Marker"], "answer": "Cursor" },
+				{ "question": "6. In Word, what does Ctrl + Shift + N do?", "options": ["Apply Normal Style", "Open New Document", "Save Document", "Create Table"], "answer": "Apply Normal Style" },
+				{ "question": "7. Which tab in PowerPoint contains the “Slide Transition” option?", "options": ["Design", "Animations", "Transitions", "View"], "answer": "Transitions" },
+				{ "question": "8. Which function in Excel counts only cells with numbers?", "options": ["COUNTIF", "COUNT", "COUNTA", "COUNTBLANK"], "answer": "COUNT" },
+				{ "question": "9. What is the main use of the \"Format Painter\" in MS Word?", "options": ["Copy text", "Paste text", "Copy formatting", "Highlight text"], "answer": "Copy formatting" },
+				{ "question": "10. Which device is used to display output on a screen?", "options": ["Mouse", "Printer", "Monitor", "Keyboard"], "answer": "Monitor" },
+				{ "question": "11. What is the default file extension for MS Word 2007+?", "options": [".doc", ".txt", ".docx", ".pdf"], "answer": ".docx" },
+				{ "question": "12. Which of the following is a valid function in Excel?", "options": ["ADD()", "TOTAL()", "SUM()", "INCREASE()"], "answer": "SUM()" },
+				{ "question": "13. What is the use of Ctrl + K in Word or PowerPoint?", "options": ["Add a comment", "Insert a hyperlink", "Insert a picture", "Insert a table"], "answer": "Insert a hyperlink" },
+				{ "question": "14. The brain of the computer is called:", "options": ["CPU", "Monitor", "Keyboard", "RAM"], "answer": "CPU" },
+				{ "question": "15. In PowerPoint, which feature allows you to control the timing between slides?", "options": ["Slide Sorter", "Slide Master", "Rehearse Timings", "SmartArt"], "answer": "Rehearse Timings" },
+				{ "question": "16. In Excel, the intersection of a column and a row is called a:", "options": ["Field", "Table", "Cell", "Range"], "answer": "Cell" },
+				{ "question": "17. In Word, what does Ctrl + Shift + C do?", "options": ["Copy formatting", "Copy text", "Capitalize text", "Center text"], "answer": "Copy formatting" },
+				{ "question": "18. What is a collection of related worksheets called in Excel?", "options": ["Workbook", "Cell", "Range", "Table"], "answer": "Workbook" },
+				{ "question": "19. In PowerPoint, which option helps you add speaker notes?", "options": ["Insert > Notes", "View > Notes Page", "File > Info", "Design > Layout"], "answer": "View > Notes Page" },
+				{ "question": "20. Which one of the following is not an output device?", "options": ["Monitor", "Printer", "Mouse", "Speaker"], "answer": "Mouse" },
+				{ "question": "21. In Word, how can you increase indent?", "options": ["Ctrl + M", "Ctrl + I", "Ctrl + T", "Ctrl + L"], "answer": "Ctrl + M" },
+				{ "question": "22. What is the use of the \"Track Changes\" feature in Word?", "options": ["Highlight spelling mistakes", "Monitor changes made", "Save a backup", "Print comments"], "answer": "Monitor changes made" },
+				{ "question": "23. Which of the following Excel functions rounds a number down?", "options": ["ROUNDUP", "ROUND", "ROUNDDOWN", "INT"], "answer": "ROUNDDOWN" },
+				{ "question": "24. Which menu in PowerPoint allows you to print slides?", "options": ["File", "Insert", "View", "Transitions"], "answer": "File" },
+				{ "question": "25. Which of the following is not a Microsoft Office product?", "options": ["Outlook", "Excel", "OneNote", "CorelDRAW"], "answer": "CorelDRAW" }
+			],
+
+			paper8: [
+				{ "question": "1. In MS Word, what does the “Justify” alignment do?", "options": ["Aligns text to the left", "Aligns text to the right", "Centers the text", "Aligns text to both left and right"], "answer": "Aligns text to both left and right" },
+				{ "question": "2. In Excel, what does the “Merge & Center” feature do?", "options": ["Joins cells and centers the content", "Deletes cells", "Splits cells", "Moves cells"], "answer": "Joins cells and centers the content" },
+				{ "question": "3. Which tab in PowerPoint is used to add a new theme?", "options": ["Home", "Insert", "Design", "Animations"], "answer": "Design" },
+				{ "question": "4. What does CPU stand for?", "options": ["Central Print Unit", "Central Process Unit", "Central Processing Unit", "Core Processing Unit"], "answer": "Central Processing Unit" },
+				{ "question": "5. In Word, where is the “Drop Cap” option found?", "options": ["Insert tab", "Layout tab", "References tab", "Home tab"], "answer": "Insert tab" },
+				{ "question": "6. In Excel, what does the VLOOKUP function do?", "options": ["Looks up data horizontally", "Looks up data vertically", "Validates data", "Views formulas"], "answer": "Looks up data vertically" },
+				{ "question": "7. Which of these is a default slide layout in PowerPoint?", "options": ["Title and Content", "Paragraph Only", "Grid Table", "Image Only"], "answer": "Title and Content" },
+				{ "question": "8. Which of the following is volatile memory?", "options": ["Hard Disk", "ROM", "SSD", "RAM"], "answer": "RAM" },
+				{ "question": "9. In Word, what does the “Format Painter” tool look like?", "options": ["A pen", "A brush", "A cursor", "A highlighter"], "answer": "A brush" },
+				{ "question": "10. In Excel, what happens when you press Ctrl + Space?", "options": ["Selects entire worksheet", "Selects entire column", "Selects entire row", "Opens format menu"], "answer": "Selects entire column" },
+				{ "question": "11. In PowerPoint, where can you find “SmartArt”?", "options": ["Review tab", "Insert tab", "File tab", "Design tab"], "answer": "Insert tab" },
+				{ "question": "12. Which of the following is a presentation software?", "options": ["Word", "Excel", "Notepad", "PowerPoint"], "answer": "PowerPoint" },
+				{ "question": "13. What is the function of “Mail Merge” in Word?", "options": ["Merge files", "Merge documents", "Send personalized letters/emails", "Save files"], "answer": "Send personalized letters/emails" },
+				{ "question": "14. Excel uses what to identify each cell?", "options": ["Name", "Address (like A1, B3)", "ID", "Tag"], "answer": "Address (like A1, B3)" },
+				{ "question": "15. Which key is used to refresh a webpage?", "options": ["F3", "F4", "F5", "F7"], "answer": "F5" },
+				{ "question": "16. What is the keyboard shortcut to underline selected text in Word?", "options": ["Ctrl + U", "Ctrl + L", "Ctrl + I", "Ctrl + B"], "answer": "Ctrl + U" },
+				{ "question": "17. What type of chart is ideal for showing trends?", "options": ["Pie chart", "Line chart", "Doughnut chart", "Column chart"], "answer": "Line chart" },
+				{ "question": "18. What does “Slide Show” in PowerPoint do?", "options": ["Designs slides", "Animates text", "Runs the presentation", "Shows notes"], "answer": "Runs the presentation" },
+				{ "question": "19. In Word, which feature highlights grammar issues?", "options": ["Red underline", "Blue underline", "Green underline", "Purple underline"], "answer": "Green underline" },
+				{ "question": "20. In Excel, which symbol locks a cell reference?", "options": ["@", "&", "$", "#"], "answer": "$" },
+				{ "question": "21. Which of the following is a search engine?", "options": ["Google", "WhatsApp", "Windows", "Microsoft"], "answer": "Google" },
+				{ "question": "22. What is the shortcut key to open a new workbook in Excel?", "options": ["Ctrl + N", "Ctrl + O", "Ctrl + P", "Ctrl + S"], "answer": "Ctrl + N" },
+				{ "question": "23. Which device is primarily used for printing documents?", "options": ["Monitor", "Scanner", "Printer", "Plotter"], "answer": "Printer" },
+				{ "question": "24. Which feature in Word helps you view two documents side-by-side?", "options": ["Split Window", "Arrange All", "Side by Side View", "Compare"], "answer": "Side by Side View" },
+				{ "question": "25. What is the purpose of the “Insert Comment” option in Word?", "options": ["Add a note in the margin", "Print the page", "Highlight text", "Insert image"], "answer": "Add a note in the margin" }
+			],
+
+			paper9: [
+				{ "question": "1. In MS Word, what does the “Justify” alignment do?", "options": ["Aligns text to the left", "Aligns text to the right", "Centers the text", "Aligns text to both left and right"], "answer": "Aligns text to both left and right" },
+				{ "question": "2. In Excel, what does the “Merge & Center” feature do?", "options": ["Joins cells and centers the content", "Deletes cells", "Splits cells", "Moves cells"], "answer": "Joins cells and centers the content" },
+				{ "question": "3. Which tab in PowerPoint is used to add a new theme?", "options": ["Home", "Insert", "Design", "Animations"], "answer": "Design" },
+				{ "question": "4. What does CPU stand for?", "options": ["Central Print Unit", "Central Process Unit", "Central Processing Unit", "Core Processing Unit"], "answer": "Central Processing Unit" },
+				{ "question": "5. In Word, where is the “Drop Cap” option found?", "options": ["Insert tab", "Layout tab", "References tab", "Home tab"], "answer": "Insert tab" },
+				{ "question": "6. In Excel, what does the VLOOKUP function do?", "options": ["Looks up data horizontally", "Looks up data vertically", "Validates data", "Views formulas"], "answer": "Looks up data vertically" },
+				{ "question": "7. Which of these is a default slide layout in PowerPoint?", "options": ["Title and Content", "Paragraph Only", "Grid Table", "Image Only"], "answer": "Title and Content" },
+				{ "question": "8. Which of the following is volatile memory?", "options": ["Hard Disk", "ROM", "SSD", "RAM"], "answer": "RAM" },
+				{ "question": "9. In Word, what does the “Format Painter” tool look like?", "options": ["A pen", "A brush", "A cursor", "A highlighter"], "answer": "A brush" },
+				{ "question": "10. In Excel, what happens when you press Ctrl + Space?", "options": ["Selects entire worksheet", "Selects entire column", "Selects entire row", "Opens format menu"], "answer": "Selects entire column" },
+				{ "question": "11. In PowerPoint, where can you find “SmartArt”?", "options": ["Review tab", "Insert tab", "File tab", "Design tab"], "answer": "Insert tab" },
+				{ "question": "12. Which of the following is a presentation software?", "options": ["Word", "Excel", "Notepad", "PowerPoint"], "answer": "PowerPoint" },
+				{ "question": "13. What is the function of “Mail Merge” in Word?", "options": ["Merge files", "Merge documents", "Send personalized letters/emails", "Save files"], "answer": "Send personalized letters/emails" },
+				{ "question": "14. Excel uses what to identify each cell?", "options": ["Name", "Address (like A1, B3)", "ID", "Tag"], "answer": "Address (like A1, B3)" },
+				{ "question": "15. Which key is used to refresh a webpage?", "options": ["F3", "F4", "F5", "F7"], "answer": "F5" },
+				{ "question": "16. What is the keyboard shortcut to underline selected text in Word?", "options": ["Ctrl + U", "Ctrl + L", "Ctrl + I", "Ctrl + B"], "answer": "Ctrl + U" },
+				{ "question": "17. What type of chart is ideal for showing trends?", "options": ["Pie chart", "Line chart", "Doughnut chart", "Column chart"], "answer": "Line chart" },
+				{ "question": "18. What does “Slide Show” in PowerPoint do?", "options": ["Designs slides", "Animates text", "Runs the presentation", "Shows notes"], "answer": "Runs the presentation" },
+				{ "question": "19. In Word, which feature highlights grammar issues?", "options": ["Red underline", "Blue underline", "Green underline", "Purple underline"], "answer": "Green underline" },
+				{ "question": "20. In Excel, which symbol locks a cell reference?", "options": ["@", "&", "$", "#"], "answer": "$" },
+				{ "question": "21. Which of the following is a search engine?", "options": ["Google", "WhatsApp", "Windows", "Microsoft"], "answer": "Google" },
+				{ "question": "22. What is the shortcut key to open a new workbook in Excel?", "options": ["Ctrl + N", "Ctrl + O", "Ctrl + P", "Ctrl + S"], "answer": "Ctrl + N" },
+				{ "question": "23. Which device is primarily used for printing documents?", "options": ["Monitor", "Scanner", "Printer", "Plotter"], "answer": "Printer" },
+				{ "question": "24. Which feature in Word helps you view two documents side-by-side?", "options": ["Split Window", "Arrange All", "Side by Side View", "Compare"], "answer": "Side by Side View" },
+				{ "question": "25. What is the purpose of the “Insert Comment” option in Word?", "options": ["Add a note in the margin", "Print the page", "Highlight text", "Insert image"], "answer": "Add a note in the margin" }
+			],
+
+			paper10: [
+				{ "question": "1. What is the function of “Ctrl + B” in Word?", "options": ["Italic", "Bold", "Underline", "Break"], "answer": "Bold" },
+				{ "question": "2. In Excel, what is the shortcut to insert a new worksheet?", "options": ["Shift + F11", "Ctrl + N", "Ctrl + Shift + N", "Alt + N"], "answer": "Shift + F11" },
+				{ "question": "3. In PowerPoint, what is the use of “Slide Transition”?", "options": ["Animates text", "Adds sound", "Effects between slides", "Changes layout"], "answer": "Effects between slides" },
+				{ "question": "4. Which storage device is not optical?", "options": ["DVD", "CD", "Blu-Ray", "SSD"], "answer": "SSD" },
+				{ "question": "5. In Word, which key is used for “Find” function?", "options": ["Ctrl + S", "Ctrl + F", "Ctrl + V", "Ctrl + G"], "answer": "Ctrl + F" },
+				{ "question": "6. Which chart is best to show percentages in Excel?", "options": ["Line chart", "Bar chart", "Pie chart", "Column chart"], "answer": "Pie chart" },
+				{ "question": "7. In PowerPoint, what does the “Rehearse Timings” feature do?", "options": ["Speeds up animations", "Records time for each slide", "Sets font style", "Applies background music"], "answer": "Records time for each slide" },
+				{ "question": "8. What does GUI stand for?", "options": ["Graphical User Interface", "General User Interface", "Global Uniform Interface", "Guide User Interface"], "answer": "Graphical User Interface" },
+				{ "question": "9. In Word, which view shows how the document will look when printed?", "options": ["Web Layout", "Draft", "Print Layout", "Outline"], "answer": "Print Layout" },
+				{ "question": "10. Excel workbook contains what?", "options": ["Cells", "Worksheets", "Charts", "All of the above"], "answer": "All of the above" },
+				{ "question": "11. Which tab in PowerPoint allows adding video?", "options": ["View", "Review", "Insert", "Design"], "answer": "Insert" },
+				{ "question": "12. What does “Ctrl + P” do in MS Office?", "options": ["Paste", "Print", "Page Setup", "Preview"], "answer": "Print" },
+				{ "question": "13. Which of the following is not an input device?", "options": ["Keyboard", "Mouse", "Monitor", "Scanner"], "answer": "Monitor" },
+				{ "question": "14. In Excel, what is a “cell”?", "options": ["A box where a row and column intersect", "A type of chart", "A worksheet", "A formula"], "answer": "A box where a row and column intersect" },
+				{ "question": "15. What is the shortcut for “Undo” in most applications?", "options": ["Ctrl + X", "Ctrl + Z", "Ctrl + A", "Ctrl + C"], "answer": "Ctrl + Z" },
+				{ "question": "16. Which view in PowerPoint is best for arranging slides?", "options": ["Slide Show View", "Outline View", "Slide Sorter View", "Normal View"], "answer": "Slide Sorter View" },
+				{ "question": "17. What is the smallest unit of data in a computer?", "options": ["Bit", "Byte", "Word", "Nibble"], "answer": "Bit" },
+				{ "question": "18. In Word, what is the default page orientation?", "options": ["Portrait", "Landscape", "Square", "Custom"], "answer": "Portrait" },
+				{ "question": "19. Which Excel function adds all numbers in a range?", "options": ["COUNT()", "SUM()", "AVERAGE()", "MAX()"], "answer": "SUM()" },
+				{ "question": "20. What is the purpose of “Design Template” in PowerPoint?", "options": ["Add animations", "Apply consistent design", "Set margins", "Insert image"], "answer": "Apply consistent design" },
+				{ "question": "21. In computers, what does IP stand for?", "options": ["Internal Protocol", "Internet Provider", "Internet Protocol", "Internal Path"], "answer": "Internet Protocol" },
+				{ "question": "22. In Word, what does the “Thesaurus” tool do?", "options": ["Checks grammar", "Gives synonyms", "Adds comments", "Splits cells"], "answer": "Gives synonyms" },
+				{ "question": "23. In Excel, what is a formula?", "options": ["A diagram", "A calculation expression", "A data type", "A worksheet"], "answer": "A calculation expression" },
+				{ "question": "24. What is a device that connects a computer to a network?", "options": ["Printer", "Keyboard", "Router", "Joystick"], "answer": "Router" },
+				{ "question": "25. In PowerPoint, which feature is used to animate bullet points one by one?", "options": ["Transition", "Animation Pane", "Slide Master", "Layout"], "answer": "Animation Pane" }
+			],
+		};
+
+		let selectedPaper = [];
+		let currentQuestionIndex = 0;
+		let selectedAnswers = [];
+		let score = 0;
+		let timer;
+		let timeLeft = 1800;
+
+		function startQuiz() {
+			const selected = document.getElementById("paperSelect").value;
+			if (!selected) {
+				alert("Please select a question paper before starting the quiz.");
+				return;
+			}
+
+			selectedPaper = papers[selected];
+			if (!selectedPaper.length) {
+				alert("No questions available in this paper yet.");
+				return;
+			}
+
+			document.getElementById("startBtn").style.display = "none";
+			document.getElementById("paperSelect").style.display = "none";
+			document.getElementById("quiz").style.display = "block";
+			document.getElementById("score").style.display = "none";
+
+			currentQuestionIndex = 0;
+			score = 0;
+			selectedAnswers = new Array(selectedPaper.length).fill(null);
+			timeLeft = 1800;
+			clearInterval(timer);
+			startTimer();
+			loadQuestion();
+		}
+
+		function startTimer() {
+			document.getElementById("timer").style.display = "block";
+			timer = setInterval(() => {
+				if (timeLeft <= 0) {
+					clearInterval(timer);
+					submitQuiz();
+				} else {
+					let minutes = Math.floor(timeLeft / 60);
+					let seconds = timeLeft % 60;
+					document.getElementById("timer").innerText = `Time Left: ${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+					timeLeft--;
+				}
+			}, 1000);
+		}
+
+		function loadQuestion() {
+			const q = selectedPaper[currentQuestionIndex];
+			document.getElementById("question").innerText = q.question;
+			document.getElementById("progress").innerText = `${currentQuestionIndex + 1}/${selectedPaper.length}`;
+
+			const optionsContainer = document.getElementById("options");
+			optionsContainer.innerHTML = "";
+
+			q.options.forEach(option => {
+				const isChecked = selectedAnswers[currentQuestionIndex] === option;
+				const label = document.createElement("label");
+				label.innerHTML = `<input type="radio" name="option" value="${option}" ${isChecked ? 'checked' : ''}> ${option}`;
+				optionsContainer.appendChild(label);
+			});
+
+			// ---- BUTTON VISIBILITY CONTROL ----
+			const prevBtn = document.getElementById("prevBtn");
+			const nextBtn = document.getElementById("nextBtn");
+
+			// Previous button visible only from 2nd question onwards
+			prevBtn.style.visibility = currentQuestionIndex === 0 ? "hidden" : "visible";
+
+			// Next button hidden on last question
+			nextBtn.style.visibility = currentQuestionIndex === selectedPaper.length - 1 ? "hidden" : "visible";
+		}
+
+
+
+		function saveAnswer() {
+			const selectedOption = document.querySelector('input[name="option"]:checked');
+			if (selectedOption) {
+				selectedAnswers[currentQuestionIndex] = selectedOption.value;
+			}
+		}
+
+		// next pe jaane ke liye koi ek option select karne jaruri hai
+		function nextQuestion() {
+			const selectedOption = document.querySelector('input[name="option"]:checked');
+			if (!selectedOption) {
+				// Scroll to options if no option selected
+				document.getElementById("options").scrollIntoView({ behavior: 'smooth', block: 'center' });
+				// Show warning
+				alert("Please select an option before proceeding.");
+				return;
+			}
+			saveAnswer();
+			if (currentQuestionIndex < selectedPaper.length - 1) {
+				currentQuestionIndex++;
+				loadQuestion();
+			}
+		}
+
+
+		function prevQuestion() {
+			saveAnswer();
+			if (currentQuestionIndex > 0) {
+				currentQuestionIndex--;
+				loadQuestion();
+			}
+		}
+
+		function submitQuiz() {
+			saveAnswer();
+			clearInterval(timer);
+
+			score = 0;
+			selectedAnswers.forEach((ans, i) => {
+				if (ans === selectedPaper[i].answer) {
+					score++;
+				}
+			});
+
+			document.getElementById("quiz").style.display = "none";
+			document.getElementById("score").innerText = `Your score: ${score} / ${selectedPaper.length}`;
+			document.getElementById("score").style.display = "block";
+			document.getElementById("startBtn").style.display = "inline-block";
+			document.getElementById("paperSelect").style.display = "block";
+		}
+
+
+	</script>
+</body>
+
+</html>
